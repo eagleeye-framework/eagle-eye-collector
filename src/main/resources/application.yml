@@ -7,18 +7,35 @@ spring:
     web-application-type: none
     keep-alive: true
   kafka:
-    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
     admin:
       auto-create: false
-    producer:
-      key-serializer: org.apache.kafka.common.serialization.StringSerializer
-      value-serializer: org.apache.kafka.common.serialization.StringSerializer
-      acks: all
-      properties:
-        enable.idempotence: true
-        max.block.ms: 10000
-        request.timeout.ms: 10000
-        delivery.timeout.ms: 30000
+  cloud:
+    stream:
+      default-binder: kafka
+      function:
+        autodetect: false
+      # No output-bindings: StreamBridge creates a country-named binding on first send.
+      default:
+        content-type: application/json
+        producer:
+          use-native-encoding: true
+      kafka:
+        binder:
+          brokers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+          auto-create-topics: true
+          auto-add-partitions: false
+          required-acks: all
+          producer-properties:
+            key.serializer: org.apache.kafka.common.serialization.StringSerializer
+            value.serializer: org.apache.kafka.common.serialization.StringSerializer
+            enable.idempotence: true
+            max.block.ms: 10000
+            request.timeout.ms: 10000
+            delivery.timeout.ms: 30000
+        default:
+          producer:
+            sync: true
+            send-timeout-expression: '30000'
 
 eagle-eye:
   collector:

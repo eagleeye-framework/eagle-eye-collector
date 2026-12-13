@@ -50,13 +50,14 @@ python3 -m unittest discover -s .github/tests -v
 
 Windows uses mvnw.cmd. Default startup must reach Started EagleEyeCollectorApplication
 without credentials, enabled collection targets, a broker, or upstream requests. Stop
-smoke processes afterward. Embedded Kafka is test-only; never provision runtime topics.
+smoke processes afterward. Embedded Kafka is test-only; runtime topics are provisioned by the Kafka binder.
 Add tests for behavior/regressions, not boilerplate record accessors.
 
 Pin stable releases; exclude snapshots, milestones, RCs, early-access builds, and
 floating ranges. Verify version changes against official release notes, compatibility
 requirements, and Maven Central. Use Boot-managed dependency/plugin versions;
-pin only unmanaged tools. Keep README, compiler release, CI, Docker and Wrapper aligned.
+pin only unmanaged tools. Import Cloud 2026.0.0 BOM (Stream 5.1.0), compatible with
+Boot 4.2.0, matching Eagle Eye. Keep README, compiler release, CI, Docker and Wrapper aligned.
 Record verification gaps. CI setup-java uses `27.0.1+100000004` for Temurin 27.0.1.1+4;
 `27.0.1.1` gets normalized to an unavailable build selector. Docker uses
 `27.0.1.1_4-jdk-resolute` / `27.0.1.1_4-jre-resolute`.
@@ -90,20 +91,26 @@ consumption/storage of these Kafka reports must be implemented separately there.
 - Retry HTTP once, jittered 60–100 seconds, only for 408/500/502/503/504 and non-TLS
   network I/O failures. Fail fast for authentication, 429, TLS and decoding errors.
   Preserve original exhaustion errors. Keep publication downstream of HTTP retries.
-- Kafka publication uses injected JsonMapper plus StringSerializer UTF-8 JSON, no Java
-  type headers. Key is sourceId (`allnewsapi`); no global ordering is promised.
-  Wait for send acknowledgement, use acks=all and producer idempotence; metadata waits
-  run on boundedElastic. This does not provide exactly-once delivery across collection
+- Kafka publication uses Spring Cloud Stream's regular Kafka binder through injected
+  StreamOperations (StreamBridge). Country topic is the validated dynamic binding name.
+  Keep bindings lazy: no output-bindings, function beans or function autodetection.
+  Inject JsonMapper to serialize UTF-8 JSON; native encoding/StringSerializer keep the
+  payload unchanged with no Java payload type headers. Key is sourceId (`allnewsapi`).
+  Configure kafka.default.producer.sync=true, acks=all and idempotence. Binding setup,
+  metadata waits and synchronous acknowledgement waits run on boundedElastic. A rejected
+  send or binder exception must propagate. No global ordering is promised. This does not provide exactly-once delivery across collection
   runs, crash recovery or cancelled/partially acknowledged batches.
-- No automatic topic provisioning. Disable broker auto.create.topics.enable externally;
-  spring.kafka.admin.auto-create is false. Do not add NewTopic beans or dummy endpoints.
+- The Kafka binder creates missing country topics on first publication. Broker
+  auto.create.topics.enable may stay false; binder uses Kafka Admin. Keep Boot Kafka
+  admin auto-create and binder auto-add-partitions false. Do not add NewTopic beans
+  or dummy endpoints.
 - Scheduling is conditional on eagle-eye.collection.enabled=true, hourly UTC by default,
   sequential targets with five-minute per-target timeout. Validate key, country and targets
   before registering jobs. No immediate startup collection. Overlap guard is per JVM,
   acquired at subscription; Mono.using eager cleanup releases it before downstream sees
   completion. Never move cleanup to doFinally. Failure/timeout must allow the next target
   and future runs. Log error classes, never credential-bearing request URIs/messages.
-- Do not add Kafka Streams, Spring Cloud Stream, SSE, placeholder beans, canned adapters,
+- Do not add Kafka Streams, SSE, placeholder beans, canned adapters,
   UnsupportedOperationException stubs, geocoding, filtering, normalization, deduplication,
   credibility scoring, AI enrichment, webhooks or other providers without assignment.
 

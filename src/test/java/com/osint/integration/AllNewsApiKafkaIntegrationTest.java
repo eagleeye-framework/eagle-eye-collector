@@ -18,7 +18,11 @@ import org.apache.kafka.common.serialization.StringDeserializer;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.kafka.core.KafkaTemplate;
+import org.springframework.cloud.stream.function.StreamOperations;
+import org.springframework.cloud.stream.config.BindingServiceProperties;
+import org.springframework.cloud.stream.binder.BinderFactory;
+import org.springframework.cloud.stream.binder.kafka.KafkaMessageChannelBinder;
+import org.springframework.messaging.MessageChannel;
 import org.springframework.kafka.test.EmbeddedKafkaBroker;
 import org.springframework.kafka.test.context.EmbeddedKafka;
 import org.springframework.test.annotation.DirtiesContext;
@@ -31,12 +35,14 @@ import static org.junit.jupiter.api.Assertions.*;
 
 @SpringBootTest(properties = {"spring.config.import=", "eagle-eye.collection.enabled=false",
         "eagle-eye.allnewsapi.api-key=", "spring.main.keep-alive=false"})
-@EmbeddedKafka(partitions = 1, topics = {"eagle-eye.raw-reports.pl", "eagle-eye.raw-reports.it"},
-        brokerProperties = "auto.create.topics.enable=false", bootstrapServersProperty = "spring.kafka.bootstrap-servers")
+@EmbeddedKafka(partitions = 1,
+        brokerProperties = "auto.create.topics.enable=false", bootstrapServersProperty = "spring.cloud.stream.kafka.binder.brokers")
 @DirtiesContext
 class AllNewsApiKafkaIntegrationTest {
     @Autowired EmbeddedKafkaBroker broker;
-    @Autowired KafkaTemplate<String, String> template;
+    @Autowired StreamOperations stream;
+    @Autowired BindingServiceProperties bindings;
+    @Autowired BinderFactory binderFactory;
     @Autowired JsonMapper json;
     @Autowired FeedMapper mapper;
 
@@ -45,12 +51,15 @@ class AllNewsApiKafkaIntegrationTest {
         String sample = Files.readString(Path.of("docs/examples/allnewsapi-news-search-response.json"));
         var original = json.readTree(sample).get("articles");
         var emittedIds = new HashSet<String>();
+        var kafkaBinder = (KafkaMessageChannelBinder) binderFactory.getBinder("kafka", MessageChannel.class);
         for (String nation : List.of("pl", "it")) {
             var properties = new CollectorProperties(nation, "eagle-eye.raw-reports." + nation, List.of());
+            assertTrue(bindings.getProducerProperties(properties.topic()).isUseNativeEncoding());
+            assertTrue(kafkaBinder.getExtendedProducerProperties(properties.topic()).isSync());
             var listener = new FeedListener(WebClient.builder().exchangeFunction(request -> Mono.just(
                     ClientResponse.create(HttpStatus.OK).header("Content-Type", "application/json").body(sample).build())),
                     new AllNewsApiProperties(URI.create("https://example.test"), "test-key"), json, mapper,
-                    new KafkaRawItemPublisher(template, json, properties), properties);
+                    new KafkaRawItemPublisher(stream, json, properties), properties);
             var published = listener.feedsUpdate(new FeedSearchRequest(
                     new RequestedArea(GeographicScope.NATION, nation, null, null), nation))
                     .block(Duration.ofSeconds(30));
