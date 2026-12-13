@@ -1,6 +1,9 @@
 **
 !Dockerfile
 !pom.xml
+!config/
+!config/sources/
+!config/sources/pl.json
 !mvnw
 !.mvn/
 !.mvn/**
