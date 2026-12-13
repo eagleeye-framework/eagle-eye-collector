@@ -1,0 +1,32 @@
+{
+  "sources": [
+    {
+      "sourceId": "radio-piekary",
+      "displayName": "Radio Piekary",
+      "endpoint": "https://radiopiekary.pl/feed",
+      "publisherClassification": "UNOFFICIAL",
+      "channel": "RSS",
+      "deliveryMode": "POLL",
+      "coverage": {
+        "scope": "REGION",
+        "nationId": "pl",
+        "regionId": "slaskie",
+        "cityId": null
+      }
+    },
+    {
+      "sourceId": "slaska-policja",
+      "displayName": "Policja Śląska",
+      "endpoint": "https://slaska.policja.gov.pl/dokumenty/rss/35-rss-5530.rss",
+      "publisherClassification": "OFFICIAL",
+      "channel": "RSS",
+      "deliveryMode": "POLL",
+      "coverage": {
+        "scope": "REGION",
+        "nationId": "pl",
+        "regionId": "slaskie",
+        "cityId": null
+      }
+    }
+  ]
+}

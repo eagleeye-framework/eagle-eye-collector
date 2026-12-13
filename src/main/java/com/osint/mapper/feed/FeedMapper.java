@@ -1,7 +1,11 @@
-package com.osint.mapper;
+package com.osint.mapper.feed;
 
 import java.time.Instant;
 import com.osint.model.*;
+import com.osint.model.feed.AllNewsApiSearchRequest;
+import com.osint.model.feed.FeedSearchRequest;
+import com.osint.model.feed.RawReport;
+import com.osint.model.feed.RequestedArea;
 import org.mapstruct.*;
 
 /** Pure mapping only; HTTP requests and Kafka publication belong to ingestion. */
@@ -17,9 +21,10 @@ public interface FeedMapper {
     @Mapping(target = "channel", constant = "API")
     @Mapping(target = "publisherClassification", constant = "OFFICIAL")
     @Mapping(target = "article", source = "article")
+    @Mapping(target = "rssItem", ignore = true)
     @Mapping(target = "nationId", source = "nationId")
     @Mapping(target = "requestedArea", source = "requestedArea")
     @Mapping(target = "collectedAt", source = "collectedAt")
     RawReport toRawReport(AllNewsApiArticle article, String nationId,
-            RequestedArea requestedArea, Instant collectedAt);
+                          RequestedArea requestedArea, Instant collectedAt);
 }

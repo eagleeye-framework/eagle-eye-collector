@@ -3,9 +3,9 @@ info:
   title: Eagle Eye Collector Raw Reports Publication
   version: 1.0.0
   description: >-
-    Country-scoped raw article observations published as UTF-8 JSON. Country is
+    Country-scoped raw article and RSS observations published as UTF-8 JSON. Country is
     collection context, never inferred event location. This contract does not
-    provision topics or implement the downstream Eagle Eye consumer.
+    provision topics.
 defaultContentType: application/json
 channels:
   countryRawReports:
@@ -27,7 +27,7 @@ components:
   messages:
     RawReport:
       name: RawReport
-      title: One collected article observation
+      title: One collected report observation
       contentType: application/json
       payload:
         $ref: '#/components/schemas/RawReport'
@@ -36,7 +36,7 @@ components:
           bindingVersion: '0.5.0'
           key:
             type: string
-            description: sourceId, initially allnewsapi.
+            description: sourceId of the provider or RSS source.
   schemas:
     RawReport:
       type: object
@@ -53,7 +53,7 @@ components:
           description: Collection country, matching the topic suffix.
         sourceId:
           type: string
-          const: allnewsapi
+          minLength: 1
         requestedArea:
           $ref: '#/components/schemas/RequestedArea'
         collectedAt:
@@ -67,7 +67,40 @@ components:
           enum: [OFFICIAL, UNOFFICIAL, null]
           description: Independent provenance label; does not establish claim verification.
         article:
-          $ref: './allnewsapi-news-search-response.asyncapi.yaml#/components/schemas/AllNewsApiArticle'
+          anyOf:
+            - $ref: './allnewsapi-news-search-response.asyncapi.yaml#/components/schemas/AllNewsApiArticle'
+            - type: 'null'
+        rssItem:
+          anyOf:
+            - $ref: '#/components/schemas/RssItem'
+            - type: 'null'
+      allOf:
+        - if:
+            properties:
+              channel: {const: RSS}
+            required: [channel]
+          then:
+            required: [rssItem]
+            properties:
+              article: {type: 'null'}
+              rssItem: {$ref: '#/components/schemas/RssItem'}
+        - if:
+            properties:
+              channel: {const: API}
+            required: [channel]
+          then:
+            properties:
+              article: {$ref: './allnewsapi-news-search-response.asyncapi.yaml#/components/schemas/AllNewsApiArticle'}
+              rssItem: {type: 'null'}
+    RssItem:
+      type: object
+      additionalProperties: false
+      properties:
+        title: {type: [string, 'null']}
+        link: {type: [string, 'null']}
+        description: {type: [string, 'null']}
+        pubDate: {type: [string, 'null']}
+        guid: {type: [string, 'null']}
     RequestedArea:
       type: object
       additionalProperties: false

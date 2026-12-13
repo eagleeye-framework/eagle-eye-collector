@@ -1,7 +1,9 @@
-package com.osint.model;
+package com.osint.model.feed;
 
 import java.time.Instant;
 import java.util.UUID;
+
+import com.osint.model.AllNewsApiArticle;
 import com.osint.source.PublisherClassification;
 import com.osint.source.SourceChannel;
 import lombok.Builder;
@@ -17,5 +19,8 @@ import lombok.Builder;
 @Builder
 public record RawReport(UUID messageId, String nationId, String sourceId,
         RequestedArea requestedArea, Instant collectedAt, SourceChannel channel,
-        PublisherClassification publisherClassification, AllNewsApiArticle article) {
+        PublisherClassification publisherClassification, AllNewsApiArticle article, @com.fasterxml.jackson.annotation.JsonInclude(com.fasterxml.jackson.annotation.JsonInclude.Include.NON_NULL) com.osint.model.rss.RssItem rssItem) {
+    public RawReport(UUID messageId, String nationId, String sourceId, RequestedArea requestedArea, Instant collectedAt, SourceChannel channel, PublisherClassification publisherClassification, AllNewsApiArticle article) {
+        this(messageId, nationId, sourceId, requestedArea, collectedAt, channel, publisherClassification, article, null);
+    }
 }

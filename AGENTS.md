@@ -11,7 +11,7 @@
   coverage is metadata, not report location. Preserve parent-scoped geography IDs.
 - `com.osint.model`: hand-maintained requests, RequestedArea, RawReport, and generated
   AllNewsAPI response records. RawReport represents one observation, not an event.
-- `com.osint.mapper.FeedMapper`: MapStruct-generated Spring component. Mapping has
+- `com.osint.mapper.feed.FeedMapper`: MapStruct-generated Spring component. Mapping has
   no I/O. Inject the interface. Unmapped target fields must fail compilation.
 - `com.osint.allnewsapi`: externally bound connection settings; redact API keys.
 - `com.osint.ingestion`: FeedListener, RawItemPublisher, KafkaRawItemPublisher,

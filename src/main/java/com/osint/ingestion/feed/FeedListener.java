@@ -1,12 +1,13 @@
-package com.osint.ingestion;
+package com.osint.ingestion.feed;
 
 import com.osint.allnewsapi.AllNewsApiProperties;
-import com.osint.mapper.FeedMapper;
-import com.osint.model.AllNewsApiSearchRequest;
+import com.osint.ingestion.RawItemPublisher;
+import com.osint.mapper.feed.FeedMapper;
+import com.osint.model.feed.AllNewsApiSearchRequest;
 import com.osint.model.AllNewsApiSearchResponse;
-import com.osint.model.FeedSearchRequest;
-import com.osint.model.RequestedArea;
-import com.osint.model.RawReport;
+import com.osint.model.feed.FeedSearchRequest;
+import com.osint.model.feed.RequestedArea;
+import com.osint.model.feed.RawReport;
 import com.osint.CollectorProperties;
 import reactor.core.publisher.Flux;
 import org.springframework.stereotype.Component;
@@ -27,6 +28,8 @@ import java.util.Map;
 
 import tools.jackson.core.type.TypeReference;
 import tools.jackson.databind.json.JsonMapper;
+
+import static com.osint.source.GeographicScope.GLOBAL;
 
 @Component
 public class FeedListener {
@@ -56,7 +59,7 @@ public class FeedListener {
     /** Supports advanced provider filters while retaining independent area context. */
     public Mono<List<RawReport>> feedsUpdate(AllNewsApiSearchRequest request, RequestedArea requestedArea) {
         if (requestedArea == null || requestedArea.scope() == null
-                || requestedArea.scope() == com.osint.source.GeographicScope.GLOBAL
+                || requestedArea.scope() == GLOBAL
                 || !collector.nationId().equals(requestedArea.nationId())) {
             return Mono.error(new IllegalArgumentException("Requested area must match collector nation"));
         }

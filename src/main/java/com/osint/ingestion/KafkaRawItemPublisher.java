@@ -1,7 +1,7 @@
 package com.osint.ingestion;
 
 import com.osint.CollectorProperties;
-import com.osint.model.RawReport;
+import com.osint.model.feed.RawReport;
 import org.springframework.cloud.stream.function.StreamOperations;
 import org.springframework.kafka.support.KafkaHeaders;
 import org.springframework.messaging.MessageHeaders;

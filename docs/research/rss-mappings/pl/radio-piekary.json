@@ -1,0 +1,40 @@
+{
+  "status": "proposed_documentation_only",
+  "description": "Proposed RSS mapping for a future collector implementation. This file is not runtime configuration and has not been validated against a live XML response.",
+  "source": {
+    "id": "radio-piekary",
+    "name": "Radio Piekary",
+    "endpoint": "https://radiopiekary.pl/feed",
+    "publisherClassification": "UNOFFICIAL",
+    "channel": "RSS",
+    "deliveryMode": "POLL",
+    "coverage": {
+      "scope": "REGION",
+      "nationId": "pl",
+      "regionId": "slaskie"
+    }
+  },
+  "mapping": {
+    "itemSelector": "/rss/channel/item",
+    "upstreamItemId": "guid",
+    "originalUri": "link",
+    "title": "title",
+    "description": "description",
+    "content": "content:encoded",
+    "upstreamPublicationTime": "pubDate"
+  },
+  "mappingNotes": [
+    "Paths under mapping are proposed RSS field names relative to item; content:encoded refers to the RSS content namespace, not a required prefix.",
+    "Preserve upstream values and absent fields independently; do not treat descriptions as full content or invent missing IDs or dates.",
+    "Use the configured source ID and collection time; source coverage does not identify the event location.",
+    "The current Kafka RawReport contract accepts only the allnewsapi sourceId and an AllNewsAPI article. RSS requires a separately agreed contract change before publication."
+  ],
+  "verification": {
+    "feedEvidenceUrl": "https://checkrss.com/radio-piekary-rss-feed/",
+    "liveXmlChecked": false,
+    "fullArticleInFeed": "unverified",
+    "pricing": "unverified",
+    "storageAndRedistributionRights": "unverified",
+    "notes": "Full-text availability and permission to store or redistribute have not been verified."
+  }
+}

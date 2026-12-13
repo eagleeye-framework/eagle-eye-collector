@@ -3,7 +3,9 @@ package com.osint.unit;
 import java.util.List;
 import java.util.Map;
 import com.osint.CollectorProperties;
-import com.osint.ingestion.FeedCollectionConfiguration;
+import com.osint.ingestion.feed.FeedCollectionConfiguration;
+import com.osint.ingestion.feed.FeedListener;
+import com.osint.mapper.feed.FeedMapper;
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.context.properties.bind.Bindable;
 import org.springframework.boot.context.properties.bind.Binder;
@@ -48,14 +50,18 @@ class CollectorPropertiesTest {
                     () -> new CollectorProperties("pl", "eagle-eye.raw-reports.pl", List.of()));
             context.registerBean(com.osint.allnewsapi.AllNewsApiProperties.class,
                     () -> new com.osint.allnewsapi.AllNewsApiProperties(java.net.URI.create("https://example.test"), "key"));
-            context.registerBean(com.osint.ingestion.FeedListener.class, () -> new com.osint.ingestion.FeedListener(
+            context.registerBean(FeedListener.class, () -> new FeedListener(
                     org.springframework.web.reactive.function.client.WebClient.builder(),
                     new com.osint.allnewsapi.AllNewsApiProperties(java.net.URI.create("https://example.test"), "key"),
                     tools.jackson.databind.json.JsonMapper.builder().build(),
-                    org.mapstruct.factory.Mappers.getMapper(com.osint.mapper.FeedMapper.class),
+                    org.mapstruct.factory.Mappers.getMapper(FeedMapper.class),
                     report -> reactor.core.publisher.Mono.empty(), new CollectorProperties("pl", "eagle-eye.raw-reports.pl", List.of())));
+            context.registerBean(com.osint.ingestion.rss.RssFeedListener.class, () -> org.mockito.Mockito.mock(com.osint.ingestion.rss.RssFeedListener.class));
+            context.registerBean(com.osint.source.SourceRegistry.class, () -> org.mockito.Mockito.mock(com.osint.source.SourceRegistry.class));
             context.register(FeedCollectionConfiguration.class);
-            assertThrows(org.springframework.beans.BeansException.class, context::refresh);
+            var error = assertThrows(org.springframework.beans.BeansException.class, context::refresh);
+            assertTrue(error.toString().contains("Every collection target must match collector nation") ||
+                    (error.getCause() != null && error.getCause().toString().contains("Every collection target must match collector nation")));
         }
     }
 }

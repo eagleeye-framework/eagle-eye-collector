@@ -1,0 +1,42 @@
+{
+  "status": "proposed_documentation_only",
+  "description": "Proposed RSS mapping based on the user-supplied Policja Śląska XML sample. Documentation only; this file is not runtime configuration.",
+  "source": {
+    "id": "slaska-policja",
+    "name": "Policja Śląska",
+    "endpoint": "https://slaska.policja.gov.pl/dokumenty/rss/35-rss-5530.rss",
+    "publisherClassification": "OFFICIAL",
+    "channel": "RSS",
+    "deliveryMode": "POLL",
+    "coverage": {
+      "scope": "REGION",
+      "nationId": "pl",
+      "regionId": "slaskie"
+    }
+  },
+  "mapping": {
+    "itemSelector": "/rss/channel/item",
+    "originalUri": "link",
+    "title": "title",
+    "description": "description",
+    "upstreamPublicationTime": "pubDate"
+  },
+  "mappingNotes": [
+    "The supplied sample includes title, link, description and pubDate per item. No guid or content:encoded was observed; do not assume future items will contain or omit them.",
+    "Description is an excerpt; the article link can be opened in a later step. Article retrieval and extraction are not implemented.",
+    "Preserve upstream values and absent fields independently; do not invent an upstream ID or substitute the excerpt for full content.",
+    "The sample dates include a numeric UTC offset, for example +0100; retain the supplied value and its offset when interpreting publication time.",
+    "The pasted sample shows mojibake despite its UTF-8 declaration. Verify original response bytes and HTTP/XML decoding before attempting any correction; the pasted text alone cannot establish the cause.",
+    "Use the configured source ID and collection time; source coverage does not identify event location.",
+    "The current Kafka RawReport contract accepts only the allnewsapi sourceId and an AllNewsAPI article. RSS requires a separately agreed contract change before publication."
+  ],
+  "verification": {
+    "feedEvidenceUrl": "https://slaska.policja.gov.pl/kat/rss",
+    "liveXmlChecked": false,
+    "fullArticleInFeed": "publisher_describes_excerpt_only",
+    "pricing": "unverified",
+    "storageAndRedistributionRights": "unverified",
+    "notes": "The supplied sample has article links and descriptions. The publisher describes the feed as titles, short descriptions and links to the rest of the articles; full text is not established by this sample.",
+    "sampleReviewed": "user_supplied_xml"
+  }
+}

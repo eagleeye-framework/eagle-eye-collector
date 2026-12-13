@@ -1,4 +1,4 @@
-package com.osint.model;
+package com.osint.model.feed;
 
 import lombok.Builder;
 
