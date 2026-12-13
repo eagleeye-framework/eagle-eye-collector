@@ -74,7 +74,7 @@ java -jar target/eagle-eye-collector-0.1.0.jar
 
 Use mvnw.cmd on Windows. Defaults start without credentials, enabled collection,
 a broker, or upstream requests. The worker stays alive; Ctrl+C stops it.
-`bash .github/scripts/smoke.sh` verifies disabled startup and stops the application.
+The shared smoke action verifies disabled startup and stops the application.
 Tests cover provider binding, HTTP failure policy, publication acknowledgements,
 country isolation and scheduling. Integration tests start a real embedded Kafka broker
 with explicit test topics and use the supplied AllNewsAPI sample, without live API calls.
@@ -213,7 +213,7 @@ Kafka is configured. No production service or provider credentials were changed 
 Workflows mirror Eagle Eye with collector-specific names and paths:
 
 - CI: wrapper clean verify, real embedded-Kafka integration, disabled startup smoke,
-  deployment-script regression tests, both Compose configurations, Docker image build,
+  shared-action regression tests in the actions repository, both Compose configurations, Docker image build,
   test reports and a verified JAR artifact keyed by commit SHA.
 - Deploy: after a merged main PR (or manual main run), rerun verification, download the
   verified artifact, package exactly that JAR, and update the collector service for pl/it
@@ -235,9 +235,17 @@ cleans temporary secrets, checks effective nation/topic, and updates only the se
 `--wait` confirms container state, not broker/provider readiness; no synthetic health endpoint
 is added. Runtime logs and the first acknowledged collection confirm actual delivery.
 
-```bash
-python3 -m unittest discover -s .github/tests -v
-```
+Run the deployment regression tests in the shared actions repository.
 
 The next implementation task is the Eagle Eye Kafka consumer that persists RawReport
 observations. Bounded upstream pagination and duplicate handling remain independent follow-ups.
+
+After a successful country deployment, the deployment script removes unused older
+commit-tagged images for this application. Images referenced by any container and
+the current image are retained. Cleanup never removes volumes or unrelated images;
+it reports cleanup failures without marking a successful service update as failed.
+
+Deployment and startup smoke checks use pinned composite actions from the private
+`eagleeye-framework/eagle-eye-actions` repository. Their deployment regression tests
+run in that repository. Organization Actions access must permit this repository to
+use the shared actions. The pinned commit is reviewed in the shared actions PR.

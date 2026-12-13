@@ -44,7 +44,6 @@ Do not silently downgrade tools. Use the same JDK for IDE compilation and Maven.
 ./mvnw verify
 ./mvnw spring-boot:run
 java -jar target/eagle-eye-collector-0.1.0.jar
-bash .github/scripts/smoke.sh
 python3 -m unittest discover -s .github/tests -v
 ```
 
@@ -135,3 +134,7 @@ existing Docker fallback when the socket-mounted runner lacks the host mount. Ne
 or source those files as shell scripts. Verify rendered country/topic before deployment.
 The org runner group must grant this repository access and supply self-hosted/linux/eagle-eye.
 Tag releases publish verified artifacts; never merge a PR without user authorization.
+
+Deployment and smoke checks use pinned composite actions in the private
+`eagleeye-framework/eagle-eye-actions` repository. Keep deployment orchestration
+tests alongside the shared action scripts; do not reintroduce local copies.
