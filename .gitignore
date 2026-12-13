@@ -1,0 +1,15 @@
+/target/
+/tools/model-generation/node_modules/
+/out/
+/.idea/
+*.iml
+.DS_Store
+.env
+.env.*
+!.env.example
+!.env.pl.example
+!.env.it.example
+*.log
+/compose.yaml
+/.local/
+__pycache__/

@@ -1,0 +1,36 @@
+spring:
+  config:
+    import: optional:file:.env[.properties]
+  application:
+    name: eagle-eye-collector
+  main:
+    web-application-type: none
+    keep-alive: true
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    admin:
+      auto-create: false
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+      acks: all
+      properties:
+        enable.idempotence: true
+        max.block.ms: 10000
+        request.timeout.ms: 10000
+        delivery.timeout.ms: 30000
+
+eagle-eye:
+  collector:
+    nation-id: ${EAGLE_EYE_COLLECTOR_NATION_ID:pl}
+    topic: ${EAGLE_EYE_COLLECTOR_TOPIC:eagle-eye.raw-reports.pl}
+    sources: []
+  allnewsapi:
+    base-url: ${ALLNEWS_API_BASE_URL:https://api.allnewsapi.com}
+    api-key: ${ALLNEWS_API_KEY:}
+  collection:
+    enabled: ${EAGLE_EYE_COLLECTION_ENABLED:false}
+    cron: ${EAGLE_EYE_COLLECTION_CRON:0 0 * * * *}
+    zone: ${EAGLE_EYE_COLLECTION_ZONE:UTC}
+    timeout: ${EAGLE_EYE_COLLECTION_TIMEOUT:PT5M}
+    targets: []
