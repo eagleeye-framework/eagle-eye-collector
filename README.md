@@ -23,6 +23,7 @@ modified: consuming these topics into its database/API is the next integration t
 | Tool | Selected version |
 | --- | --- |
 | Spring Boot | 4.2.0 |
+| Spring Cloud BOM / Stream Kafka binder | 2026.0.0 / Cloud-managed 5.1.0 |
 | Java release | 27 |
 | Selected JDK/JRE | Temurin 27.0.1.1+4 |
 | Maven distribution | 3.9.16 |
@@ -36,7 +37,8 @@ modified: consuming these topics into its database/API is the next integration t
 | Modelina / YAML | 5.10.1 / 2.9.1 |
 
 Versions align with Eagle Eye; no prereleases or floating version ranges are used.
-Boot manages dependency and plugin versions where available, including the compiler,
+Boot manages dependency and plugin versions where available; the Cloud BOM manages its
+Stream dependencies. This includes the compiler,
 Surefire, build-helper, test libraries and Kafka test broker. The Java release is explicit.
 MapStruct and Lombok processors are configured; Lombok is excluded from the runtime JAR.
 
@@ -47,7 +49,11 @@ Verified on 2026-12-13 against [Boot releases](https://docs.spring.io/spring-boo
 [Maven release notes](https://maven.apache.org/docs/3.9.16/release-notes.html),
 [Wrapper release](https://maven.apache.org/tools/wrapper/download.cgi),
 [Temurin release](https://github.com/adoptium/temurin27-binaries/releases/tag/jdk-27.0.1.1%2B4),
-and [MapStruct stable documentation](https://mapstruct.org/documentation/reference-guide/).
+[MapStruct stable documentation](https://mapstruct.org/documentation/reference-guide/),
+[Spring Cloud 2026.0.0 release](https://github.com/spring-cloud/spring-cloud-release/releases/tag/v2026.0.0),
+[Cloud BOM on Maven Central](https://central.sonatype.com/artifact/org.springframework.cloud/spring-cloud-dependencies),
+and [Stream Kafka binder options](https://docs.spring.io/spring-cloud-stream/reference/kafka/kafka-binder/config-options.html).
+Cloud 2026.0.0 targets Boot 4.2.0 and manages Stream 5.1.0, matching Eagle Eye's configuration.
 Boot 4.2.0 supports Java 17–27 and Maven 3.6.3+. Maven 3.9.16 is intentionally retained
 for Eagle Eye's IntelliJ Maven importer compatibility: its newer 3.10.3 setup produced
 `org/apache/maven/project/ProjectUtils` sync failures. Set IDE SDK and Maven runner to JDK 27.
@@ -98,7 +104,7 @@ with explicit test topics and use the supplied AllNewsAPI sample, without live A
 | eagle-eye.collector.sources | configuration list | empty |
 | eagle-eye.allnewsapi.base-url | ALLNEWS_API_BASE_URL | https://api.allnewsapi.com |
 | eagle-eye.allnewsapi.api-key | ALLNEWS_API_KEY | empty |
-| spring.kafka.bootstrap-servers | KAFKA_BOOTSTRAP_SERVERS | localhost:9092 (Compose: kafka:9092) |
+| spring.cloud.stream.kafka.binder.brokers | KAFKA_BOOTSTRAP_SERVERS | localhost:9092 (Compose: kafka:9092) |
 | eagle-eye.collection.enabled | EAGLE_EYE_COLLECTION_ENABLED | false |
 | eagle-eye.collection.cron | EAGLE_EYE_COLLECTION_CRON | 0 0 * * * * |
 | eagle-eye.collection.zone | EAGLE_EYE_COLLECTION_ZONE | UTC |
@@ -150,9 +156,21 @@ errors and malformed responses fail immediately; exhaustion returns the original
 Kafka publication follows that retry boundary, so Kafka errors never cause automatic
 HTTP refetching or replay of an already acknowledged batch.
 
-Kafka records use UTF-8 JSON with no Java type headers and sourceId as the key. Publication
-is sequential within a page and completes only after Kafka acknowledges every report.
-The producer uses acks=all and idempotence. Metadata waits run off HTTP event-loop threads.
+Kafka records use UTF-8 JSON with no payload Java type headers and sourceId as the key.
+Publication uses Spring Cloud Stream's regular Kafka binder through StreamOperations
+(the StreamBridge implementation). The validated country topic is also the dynamic
+binding name. The binder creates that producer binding only on first send; no explicit
+output-bindings property or function bean is used, and function autodetection is disabled.
+Thus default disabled startup does not require a broker.
+
+Publisher-side JSON serialization still uses the injected Jackson 3 JsonMapper. Native
+encoding and StringSerializer keep that JSON unchanged on the wire. Defaults under
+spring.cloud.stream.kafka.default.producer apply to country bindings, including sync=true
+and a 30-second acknowledgement wait. Publication is sequential within a page and completes
+only after the synchronous binder send succeeds. A rejected send or binder exception
+propagates rather than being reported as success. The producer uses acks=all and
+idempotence. Binding setup, metadata waits and synchronous sends run on boundedElastic,
+off HTTP event-loop threads.
 Kafka itself can retry within its configured delivery timeout (30 seconds); this does
 not deduplicate repeated polls. Partial failures, cancellation, restarts or later polls
 can produce duplicates; no exactly-once or durable checkpoint guarantee is claimed.
@@ -178,7 +196,8 @@ docker compose --env-file .env.it -f compose.collector.yaml up -d --build
 ```
 
 Provision `eagle-eye.raw-reports.pl` and `eagle-eye.raw-reports.it` explicitly before enabling.
-The application never creates topics: Kafka admin auto-creation is off. Disable
+The application never creates topics: binder auto-create-topics, auto-add-partitions,
+and Boot Kafka admin auto-creation are off. Disable
 `auto.create.topics.enable` on the external broker as well; producers cannot enforce the
 broker's policy. Configure retention, partitions, authentication and ACLs for that host.
 Allow each deployment to write only its own country topic when broker authentication is set up.
