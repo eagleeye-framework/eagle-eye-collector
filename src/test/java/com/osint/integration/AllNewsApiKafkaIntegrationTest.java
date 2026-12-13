@@ -35,7 +35,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 @SpringBootTest(properties = {"spring.config.import=", "eagle-eye.collection.enabled=false",
         "eagle-eye.allnewsapi.api-key=", "spring.main.keep-alive=false"})
-@EmbeddedKafka(partitions = 1, topics = {"eagle-eye.raw-reports.pl", "eagle-eye.raw-reports.it"},
+@EmbeddedKafka(partitions = 1,
         brokerProperties = "auto.create.topics.enable=false", bootstrapServersProperty = "spring.cloud.stream.kafka.binder.brokers")
 @DirtiesContext
 class AllNewsApiKafkaIntegrationTest {

@@ -195,11 +195,11 @@ docker compose --env-file .env.pl -f compose.collector.yaml up -d --build
 docker compose --env-file .env.it -f compose.collector.yaml up -d --build
 ```
 
-Provision `eagle-eye.raw-reports.pl` and `eagle-eye.raw-reports.it` explicitly before enabling.
-The application never creates topics: binder auto-create-topics, auto-add-partitions,
-and Boot Kafka admin auto-creation are off. Disable
-`auto.create.topics.enable` on the external broker as well; producers cannot enforce the
-broker's policy. Configure retention, partitions, authentication and ACLs for that host.
+The Spring Cloud Stream Kafka binder creates each missing country topic when the
+collector first publishes. Binder partition expansion and Boot Kafka admin auto-creation
+remain off. Broker-side `auto.create.topics.enable` can remain false: the binder uses
+Kafka Admin to create topics. Grant the collector's broker identity create and describe
+permissions. Configure retention, partitions, authentication and ACLs for that host.
 Allow each deployment to write only its own country topic when broker authentication is set up.
 Kafka listeners advertised to clients must be reachable from backbone. No local broker
 or credentials are required for default startup. Budget disk retention on the deployment host.

@@ -50,7 +50,7 @@ python3 -m unittest discover -s .github/tests -v
 
 Windows uses mvnw.cmd. Default startup must reach Started EagleEyeCollectorApplication
 without credentials, enabled collection targets, a broker, or upstream requests. Stop
-smoke processes afterward. Embedded Kafka is test-only; never provision runtime topics.
+smoke processes afterward. Embedded Kafka is test-only; runtime topics are provisioned by the Kafka binder.
 Add tests for behavior/regressions, not boilerplate record accessors.
 
 Pin stable releases; exclude snapshots, milestones, RCs, early-access builds, and
@@ -100,9 +100,10 @@ consumption/storage of these Kafka reports must be implemented separately there.
   metadata waits and synchronous acknowledgement waits run on boundedElastic. A rejected
   send or binder exception must propagate. No global ordering is promised. This does not provide exactly-once delivery across collection
   runs, crash recovery or cancelled/partially acknowledged batches.
-- No automatic topic provisioning. Disable broker auto.create.topics.enable externally;
-  spring.kafka.admin.auto-create, binder auto-create-topics and auto-add-partitions
-  are false. Do not add NewTopic beans or dummy endpoints.
+- The Kafka binder creates missing country topics on first publication. Broker
+  auto.create.topics.enable may stay false; binder uses Kafka Admin. Keep Boot Kafka
+  admin auto-create and binder auto-add-partitions false. Do not add NewTopic beans
+  or dummy endpoints.
 - Scheduling is conditional on eagle-eye.collection.enabled=true, hourly UTC by default,
   sequential targets with five-minute per-target timeout. Validate key, country and targets
   before registering jobs. No immediate startup collection. Overlap guard is per JVM,
