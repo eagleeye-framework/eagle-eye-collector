@@ -1,20 +1,224 @@
 # Eagle Eye Collector
 
-Country-configured collectors for Eagle Eye, a live feed of public reports.
+Eagle Eye Collector polls public reports for configured search areas and publishes
+raw observations to Kafka. One Java application image runs independently for
+Poland and Italy, using country-specific configuration and topics.
 
-The planned service will poll configured public sources and publish raw reports
-to Kafka. The same application image will run with independent country settings,
-starting with Poland and Italy:
+```text
+AllNewsAPI /search -> country collector -> eagle-eye.raw-reports.pl
+                                      -> eagle-eye.raw-reports.it
+                                              |
+                                 future Eagle Eye consumer -> history/feed API
+```
 
-- Poland: `eagle-eye.raw-reports.pl`
-- Italy: `eagle-eye.raw-reports.it`
+The AllNewsAPI request -> mapping -> acknowledged Kafka publication flow is implemented.
+HTTP/RSS/social provider expansion, bounded upstream pagination, incremental checkpoints,
+article/event deduplication, geography resolution, claim verification, AI enrichment,
+webhooks, persistence and a dashboard are separate work. There is no HTTP server here.
+The existing [Eagle Eye service](https://github.com/eagleeye-framework/eagle-eye) was not
+modified: consuming these topics into its database/API is the next integration task.
 
-Messages will preserve source attribution, upstream content, collection time,
-and country collection context. Collection context does not establish an event's
-location or verify a claim. Provider request quotas remain shared when deployments
-use the same provider account.
+## Build and versions
 
-This repository currently contains documentation only. Service extraction,
-configuration, source polling, Kafka publication, and tests are future work.
-The existing Eagle Eye application remains responsible for stored history and
-the feed API: https://github.com/eagleeye-framework/eagle-eye.
+| Tool | Selected version |
+| --- | --- |
+| Spring Boot | 4.2.0 |
+| Java release | 27 |
+| Selected JDK/JRE | Temurin 27.0.1.1+4 |
+| Maven distribution | 3.9.16 |
+| Maven Wrapper | 3.3.4, only-script |
+| MapStruct / Lombok binding processor | 1.6.3 / 0.2.0 |
+| Lombok | Boot-managed 1.18.48 |
+| Jackson | Boot-managed Jackson 3 (3.1.8) |
+| Spring Kafka / Kafka clients | Boot-managed 4.2.0 / 4.4.0 |
+| Frontend Maven plugin | 2.0.2 |
+| Model-generation Node / npm | 26.15.0 / 12.2.3 |
+| Modelina / YAML | 5.10.1 / 2.9.1 |
+
+Versions align with Eagle Eye; no prereleases or floating version ranges are used.
+Boot manages dependency and plugin versions where available, including the compiler,
+Surefire, build-helper, test libraries and Kafka test broker. The Java release is explicit.
+MapStruct and Lombok processors are configured; Lombok is excluded from the runtime JAR.
+
+Verified on 2026-12-13 against [Boot releases](https://docs.spring.io/spring-boot/),
+[4.2 release notes](https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-4.2-Release-Notes),
+[compatibility requirements](https://docs.spring.io/spring-boot/system-requirements.html),
+[Maven Central](https://central.sonatype.com/artifact/org.springframework.boot/spring-boot-starter-parent),
+[Maven release notes](https://maven.apache.org/docs/3.9.16/release-notes.html),
+[Wrapper release](https://maven.apache.org/tools/wrapper/download.cgi),
+[Temurin release](https://github.com/adoptium/temurin27-binaries/releases/tag/jdk-27.0.1.1%2B4),
+and [MapStruct stable documentation](https://mapstruct.org/documentation/reference-guide/).
+Boot 4.2.0 supports Java 17–27 and Maven 3.6.3+. Maven 3.9.16 is intentionally retained
+for Eagle Eye's IntelliJ Maven importer compatibility: its newer 3.10.3 setup produced
+`org/apache/maven/project/ProjectUtils` sync failures. Set IDE SDK and Maven runner to JDK 27.
+The Modelina/Node/npm/frontend-plugin pins are inherited from Eagle Eye's generator;
+their latest compatible releases could not be independently reverified in this session.
+Direct Maven Central XML metadata downloads were blocked by network/DNS access; Central's
+Boot listing and official release pages were available. No unsupported latest-version claim
+is made for tools whose current release could not be verified.
+
+```bash
+./mvnw --version
+./mvnw generate-sources
+./mvnw verify
+./mvnw spring-boot:run
+# Or, after verify:
+java -jar target/eagle-eye-collector-0.1.0.jar
+```
+
+Use mvnw.cmd on Windows. Defaults start without credentials, enabled collection,
+a broker, or upstream requests. The worker stays alive; Ctrl+C stops it.
+`bash .github/scripts/smoke.sh` verifies disabled startup and stops the application.
+Tests cover provider binding, HTTP failure policy, publication acknowledgements,
+country isolation and scheduling. Integration tests start a real embedded Kafka broker
+with explicit test topics and use the supplied AllNewsAPI sample, without live API calls.
+
+## Layout
+
+- `com.osint.EagleEyeCollectorApplication`: non-web bootstrap.
+- `CollectorProperties`: nation, topic and empty source registry.
+- `com.osint.source`: metadata with independent publisher classification/channel/delivery
+  mode, geographic coverage and scope (CITY, REGION, NATION, GLOBAL).
+- `com.osint.model`: provider requests/generated responses, FeedSearchRequest,
+  RequestedArea and RawReport.
+- `com.osint.mapper.FeedMapper`: generated Spring MapStruct mapper.
+- `com.osint.ingestion`: listener, Kafka publisher and optional scheduled job.
+- `docs/allnewsapi-news-search-response.asyncapi.yaml`: upstream response contract;
+  `docs/examples`: supplied sample. Modelina generates records in target, never source control.
+- `docs/collector-raw-reports-publication.asyncapi.yaml`: country-topic message contract.
+- `src/test/java/com/osint/unit` and `integration`: standard Maven test packages.
+- `compose.collector.yaml`: application-only deployment, using an external backbone network.
+
+## Configuration
+
+| Key | Environment variable | Default |
+| --- | --- | --- |
+| eagle-eye.collector.nation-id | EAGLE_EYE_COLLECTOR_NATION_ID | pl |
+| eagle-eye.collector.topic | EAGLE_EYE_COLLECTOR_TOPIC | eagle-eye.raw-reports.pl |
+| eagle-eye.collector.sources | configuration list | empty |
+| eagle-eye.allnewsapi.base-url | ALLNEWS_API_BASE_URL | https://api.allnewsapi.com |
+| eagle-eye.allnewsapi.api-key | ALLNEWS_API_KEY | empty |
+| spring.kafka.bootstrap-servers | KAFKA_BOOTSTRAP_SERVERS | localhost:9092 (Compose: kafka:9092) |
+| eagle-eye.collection.enabled | EAGLE_EYE_COLLECTION_ENABLED | false |
+| eagle-eye.collection.cron | EAGLE_EYE_COLLECTION_CRON | 0 0 * * * * |
+| eagle-eye.collection.zone | EAGLE_EYE_COLLECTION_ZONE | UTC |
+| eagle-eye.collection.timeout | EAGLE_EYE_COLLECTION_TIMEOUT | PT5M |
+| eagle-eye.collection.targets | SPRING_APPLICATION_JSON, nested configuration | empty |
+
+Country IDs must be lowercase ISO 3166-1 alpha-2 codes. Topic must exactly match
+`eagle-eye.raw-reports.<nationId>`, and each requested area must belong to that country.
+These are collection labels, not resolved event locations or provider publisher filters.
+The registry is metadata only; this first acquisition path explicitly uses AllNewsAPI.
+Secrets must remain outside source control. Optional `.env` loading uses Java properties
+syntax, so values are unquoted. Direct JVM startup must receive SPRING_APPLICATION_JSON
+as an actual environment variable; Spring's early JSON processing does not read it from
+the optional .env import. Docker Compose passes it explicitly.
+
+The supplied country templates use illustrative searches `Polska` and `Italia` with
+national context; they do not establish complete coverage. Use explicit city/region
+searches with parent-scoped IDs when appropriate. For example, a Poland target can be:
+
+```json
+{"requestedArea":{"scope":"CITY","nationId":"pl","regionId":"slaskie","cityId":"katowice"},"query":"Katowice"}
+```
+
+AllNewsAPI has no city parameter. Only query text becomes q; internal area IDs never
+become provider country/region filters. AllNewsAPI country/region identify publisher
+geography. AI entities neither verify a claim nor resolve event location.
+
+## Collection and delivery behavior
+
+Collection defaults off. Enabling requires an API key, valid cron/zone/positive timeout,
+nonempty targets, complete area IDs and matching country. The first run occurs at the
+next cron firing, not startup. The no-argument job subscribes afresh, processes targets
+sequentially and skips overlaps within that JVM. Errors/timeouts allow later targets and
+future runs. The overlap guard is not a distributed lock: run one active instance per
+country unless an explicit coordination mechanism is added.
+
+Each target fetches one provider page, preserving its defaults (normally 5 articles).
+`nextPage` is retained in the upstream model but not followed. Each article becomes a
+RawReport with a unique observation UUID, sourceId `allnewsapi`, configured nation,
+requestedArea, shared collection timestamp, API channel and OFFICIAL classification
+as explicitly assigned by the owner. Publisher classification is independent of
+channel and does not verify claims; publisher attribution remains in article.source.
+Original strings, unknown fields, missing values and truncated content are preserved.
+No article ID, default timezone, geolocation or replacement content is invented.
+
+HTTP retries once with jittered 60–100 second backoff for 408, 500, 502, 503, 504
+and non-TLS network I/O errors. Authentication, 429 quota/rate limits, TLS, other HTTP
+errors and malformed responses fail immediately; exhaustion returns the original error.
+Kafka publication follows that retry boundary, so Kafka errors never cause automatic
+HTTP refetching or replay of an already acknowledged batch.
+
+Kafka records use UTF-8 JSON with no Java type headers and sourceId as the key. Publication
+is sequential within a page and completes only after Kafka acknowledges every report.
+The producer uses acks=all and idempotence. Metadata waits run off HTTP event-loop threads.
+Kafka itself can retry within its configured delivery timeout (30 seconds); this does
+not deduplicate repeated polls. Partial failures, cancellation, restarts or later polls
+can produce duplicates; no exactly-once or durable checkpoint guarantee is claimed.
+A timed-out send may still reach Kafka. Different collectors using one API account share
+its quota, even with separate schedules. Log messages never include credential-bearing URLs.
+
+## Containers and server setup
+
+The image is identical for both countries. Separate project names isolate their lifecycle;
+no application port is exposed. MongoDB, Kafka and APISIX are external and remain untouched.
+There is no general infrastructure manifest in this repository. Docker Compose 2.20+ is required.
+
+```bash
+cp .env.pl.example .env.pl
+cp .env.it.example .env.it
+# Edit each file: credentials, Kafka address, targets, and enable collection when ready.
+docker network create backbone  # once, if absent
+
+docker compose --env-file .env.pl -f compose.collector.yaml config --quiet
+docker compose --env-file .env.it -f compose.collector.yaml config --quiet
+docker compose --env-file .env.pl -f compose.collector.yaml up -d --build
+docker compose --env-file .env.it -f compose.collector.yaml up -d --build
+```
+
+Provision `eagle-eye.raw-reports.pl` and `eagle-eye.raw-reports.it` explicitly before enabling.
+The application never creates topics: Kafka admin auto-creation is off. Disable
+`auto.create.topics.enable` on the external broker as well; producers cannot enforce the
+broker's policy. Configure retention, partitions, authentication and ACLs for that host.
+Allow each deployment to write only its own country topic when broker authentication is set up.
+Kafka listeners advertised to clients must be reachable from backbone. No local broker
+or credentials are required for default startup. Budget disk retention on the deployment host.
+
+Before moving collection out of Eagle Eye, disable its old collection schedule to avoid
+parallel polling and duplicate provider usage. Keep collector templates disabled until
+Kafka is configured. No production service or provider credentials were changed by this PR.
+
+## CI/CD
+
+Workflows mirror Eagle Eye with collector-specific names and paths:
+
+- CI: wrapper clean verify, real embedded-Kafka integration, disabled startup smoke,
+  deployment-script regression tests, both Compose configurations, Docker image build,
+  test reports and a verified JAR artifact keyed by commit SHA.
+- Deploy: after a merged main PR (or manual main run), rerun verification, download the
+  verified artifact, package exactly that JAR, and update the collector service for pl/it
+  sequentially. There is no build from unverified source during deployment.
+- Release: verify a v* tag and publish its verified JAR as a GitHub release.
+
+All use the existing org runner labels `[self-hosted, linux, eagle-eye]`. Grant this repository
+access in the organization's runner group; runner needs Docker, Compose, JDK setup support,
+Python 3 and libatomic1 for model-generation Node. Actions are pinned to the same commit SHAs
+as Eagle Eye. CI uses Temurin selector `27.0.1+100000004`, corresponding to JDK 27.0.1.1+4.
+
+Create host-only `/etc/eagle-eye-collector/pl.env` and `/etc/eagle-eye-collector/it.env` from the
+country templates, with directory mode 700 and file mode 600. Configure credentials there;
+never upload them as repository files. Repository/environment variable
+`EAGLE_EYE_COLLECTOR_ENV_DIR` can override that directory. The deployment script reads
+files through Docker when a socket-mounted runner lacks the host filesystem mount,
+cleans temporary secrets, checks effective nation/topic, and updates only the selected
+`eagle-eye-collector-<nation>` project. It never deploys the general infrastructure stack.
+`--wait` confirms container state, not broker/provider readiness; no synthetic health endpoint
+is added. Runtime logs and the first acknowledged collection confirm actual delivery.
+
+```bash
+python3 -m unittest discover -s .github/tests -v
+```
+
+The next implementation task is the Eagle Eye Kafka consumer that persists RawReport
+observations. Bounded upstream pagination and duplicate handling remain independent follow-ups.

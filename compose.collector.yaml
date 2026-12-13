@@ -1,0 +1,34 @@
+name: ${COMPOSE_PROJECT_NAME:-eagle-eye-collector-pl}
+
+services:
+  collector:
+    image: ${EAGLE_EYE_COLLECTOR_IMAGE:-eagle-eye-collector:0.1.0}
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    environment:
+      EAGLE_EYE_COLLECTOR_NATION_ID: ${EAGLE_EYE_COLLECTOR_NATION_ID:-pl}
+      EAGLE_EYE_COLLECTOR_TOPIC: ${EAGLE_EYE_COLLECTOR_TOPIC:-eagle-eye.raw-reports.pl}
+      ALLNEWS_API_BASE_URL: ${ALLNEWS_API_BASE_URL:-https://api.allnewsapi.com}
+      ALLNEWS_API_KEY: ${ALLNEWS_API_KEY:-}
+      KAFKA_BOOTSTRAP_SERVERS: ${KAFKA_BOOTSTRAP_SERVERS:-kafka:9092}
+      EAGLE_EYE_COLLECTION_ENABLED: ${EAGLE_EYE_COLLECTION_ENABLED:-false}
+      EAGLE_EYE_COLLECTION_CRON: ${EAGLE_EYE_COLLECTION_CRON:-0 0 * * * *}
+      EAGLE_EYE_COLLECTION_ZONE: ${EAGLE_EYE_COLLECTION_ZONE:-UTC}
+      EAGLE_EYE_COLLECTION_TIMEOUT: ${EAGLE_EYE_COLLECTION_TIMEOUT:-PT5M}
+      SPRING_APPLICATION_JSON: ${SPRING_APPLICATION_JSON:-}
+      JAVA_TOOL_OPTIONS: -XX:MaxRAMPercentage=75.0
+    mem_limit: 512m
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m,mode=1777
+    cap_drop:
+      - ALL
+    networks:
+      - backbone
+
+networks:
+  backbone:
+    name: backbone
+    external: true
