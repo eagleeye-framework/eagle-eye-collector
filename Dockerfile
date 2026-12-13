@@ -7,6 +7,7 @@ COPY --chmod=0755 mvnw ./mvnw
 COPY docs/allnewsapi-news-search-response.asyncapi.yaml ./docs/
 COPY docs/examples/allnewsapi-news-search-response.json ./docs/examples/
 COPY tools/model-generation/package*.json tools/model-generation/generate-models.cjs ./tools/model-generation/
+COPY config/sources/pl.json ./config/sources/pl.json
 COPY src/ src/
 RUN ./mvnw -B -ntp verify
 

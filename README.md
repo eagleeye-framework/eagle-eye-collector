@@ -5,18 +5,17 @@ raw observations to Kafka. One Java application image runs independently for
 Poland and Italy, using country-specific configuration and topics.
 
 ```text
-AllNewsAPI /search -> country collector -> eagle-eye.raw-reports.pl
+AllNewsAPI /search / RSS -> country collector -> eagle-eye.raw-reports.pl
                                       -> eagle-eye.raw-reports.it
                                               |
-                                 future Eagle Eye consumer -> history/feed API
+                                 Eagle Eye consumer -> history/feed API
 ```
 
-The AllNewsAPI request -> mapping -> acknowledged Kafka publication flow is implemented.
-HTTP/RSS/social provider expansion, bounded upstream pagination, incremental checkpoints,
+AllNewsAPI searches and configured RSS feeds are mapped to observations and published after Kafka acknowledgement.
+Additional providers, bounded upstream pagination, incremental checkpoints,
 article/event deduplication, geography resolution, claim verification, AI enrichment,
 webhooks, persistence and a dashboard are separate work. There is no HTTP server here.
-The existing [Eagle Eye service](https://github.com/eagleeye-framework/eagle-eye) was not
-modified: consuming these topics into its database/API is the next integration task.
+The [Eagle Eye service](https://github.com/eagleeye-framework/eagle-eye) consumes these topics into its database and API.
 
 ## Build and versions
 
@@ -87,7 +86,7 @@ with explicit test topics and use the supplied AllNewsAPI sample, without live A
   mode, geographic coverage and scope (CITY, REGION, NATION, GLOBAL).
 - `com.osint.model`: provider requests/generated responses, FeedSearchRequest,
   RequestedArea and RawReport.
-- `com.osint.mapper.FeedMapper`: generated Spring MapStruct mapper.
+- `com.osint.mapper.feed.FeedMapper`: generated Spring MapStruct mapper.
 - `com.osint.ingestion`: listener, Kafka publisher and optional scheduled job.
 - `docs/allnewsapi-news-search-response.asyncapi.yaml`: upstream response contract;
   `docs/examples`: supplied sample. Modelina generates records in target, never source control.
@@ -249,3 +248,5 @@ Deployment and startup smoke checks use pinned composite actions from the privat
 `eagleeye-framework/eagle-eye-actions` repository. Their deployment regression tests
 run in that repository. Organization Actions access must permit this repository to
 use the shared actions. The pinned commit is reviewed in the shared actions PR.
+
+RSS polling is opt-in. Set `eagle-eye.collector.source-file=classpath:config/sources/pl.json` (for example via `SPRING_APPLICATION_JSON`) and enable collection to poll Radio Piekary and Policja Śląska. The registry is packaged in the application; the default registry remains empty. RSS-only collection needs no AllNewsAPI key or search target. RSS items are published in `rssItem`, while AllNewsAPI observations retain `article`.

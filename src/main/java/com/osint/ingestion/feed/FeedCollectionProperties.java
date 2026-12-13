@@ -1,10 +1,10 @@
-package com.osint.ingestion;
+package com.osint.ingestion.feed;
 
 import java.time.Duration;
 import java.time.ZoneId;
 import java.util.List;
 
-import com.osint.model.FeedSearchRequest;
+import com.osint.model.feed.FeedSearchRequest;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.boot.context.properties.bind.DefaultValue;
 import org.springframework.scheduling.support.CronExpression;
@@ -23,7 +23,6 @@ public record FeedCollectionProperties(
         ZoneId.of(zone);
         if (!"-".equals(cron)) CronExpression.parse(cron);
         if (timeout.isNegative() || timeout.isZero()) throw new IllegalArgumentException("Collection timeout must be positive");
-        if (enabled && targets.isEmpty()) throw new IllegalArgumentException("Enabled collection requires targets");
         for (var target : targets) {
             if (blank(target.query()) || target.requestedArea() == null || target.requestedArea().scope() == null) {
                 throw new IllegalArgumentException("Collection targets require a query and a requested area with scope");
