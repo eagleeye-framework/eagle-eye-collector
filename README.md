@@ -241,3 +241,8 @@ python3 -m unittest discover -s .github/tests -v
 
 The next implementation task is the Eagle Eye Kafka consumer that persists RawReport
 observations. Bounded upstream pagination and duplicate handling remain independent follow-ups.
+
+After a successful country deployment, the deployment script removes unused older
+commit-tagged images for this application. Images referenced by any container and
+the current image are retained. Cleanup never removes volumes or unrelated images;
+it reports cleanup failures without marking a successful service update as failed.

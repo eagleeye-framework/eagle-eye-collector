@@ -58,3 +58,21 @@ cp -- "${jars[0]}" "$build_dir/eagle-eye-collector.jar"
 docker build --file .github/docker/Dockerfile.runtime --tag "$EAGLE_EYE_COLLECTOR_IMAGE" "$build_dir"
 "${compose[@]}" up --detach --no-build --pull never --no-deps \
   --wait --wait-timeout 60 collector
+
+# Remove only unused commit-tagged images belonging to this application.
+# Docker remains the final authority if container usage changes during cleanup.
+if images=$(docker image ls --format '{{.Repository}}:{{.Tag}}' --filter 'reference=eagle-eye-collector:*'); then
+  while IFS= read -r candidate; do
+    [[ "$candidate" =~ ^eagle-eye-collector:[0-9a-f]{40}$ ]] || continue
+    [[ "$candidate" == "$EAGLE_EYE_COLLECTOR_IMAGE" ]] && continue
+    if containers=$(docker ps -a --quiet --filter "ancestor=$candidate"); then
+      if [[ -z "$containers" ]]; then
+        docker image rm "$candidate" || printf 'Could not remove unused image %s; leaving it in place.\n' "$candidate" >&2
+      fi
+    else
+      printf 'Could not inspect containers for %s; leaving it in place.\n' "$candidate" >&2
+    fi
+  done <<< "$images"
+else
+  printf 'Could not list application images; skipping cleanup.\n' >&2
+fi
