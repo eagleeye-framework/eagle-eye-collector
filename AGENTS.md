@@ -133,6 +133,10 @@ EAGLE_EYE_COLLECTOR_ENV_DIR can override the directory. Read host secrets throug
 existing Docker fallback when the socket-mounted runner lacks the host mount. Never print
 or source those files as shell scripts. Verify rendered country/topic before deployment.
 The org runner group must grant this repository access and supply self-hosted/linux/eagle-eye.
+Temporary Contabo deployments additionally require the contabo runner label. CI and
+release publication run on GitHub-hosted ubuntu-24.04. Prepare the host and country
+env files before merging migration changes; merged PRs trigger deployment. Keep host
+infrastructure, maintenance scripts and populated env files outside Git.
 Tag releases publish verified artifacts; never merge a PR without user authorization.
 
 Deployment and smoke checks use pinned composite actions in the private

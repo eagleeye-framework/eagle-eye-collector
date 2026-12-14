@@ -1,5 +1,10 @@
 # Eagle Eye Collector
 
+For temporary Contabo hosting, see [the migration guide](docs/contabo-migration.md).
+CI and release publication use GitHub-hosted ubuntu-24.04; deployment requires a
+self-hosted runner with linux, eagle-eye and contabo labels. Container logs rotate
+at 10 MB, three files per collector.
+
 Eagle Eye Collector polls public reports for configured search areas and publishes
 raw observations to Kafka. One Java application image runs independently for
 Poland and Italy, using country-specific configuration and topics.
