@@ -7,6 +7,11 @@ services:
       context: .
       dockerfile: Dockerfile
     restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
     environment:
       EAGLE_EYE_COLLECTOR_NATION_ID: ${EAGLE_EYE_COLLECTOR_NATION_ID:-pl}
       EAGLE_EYE_COLLECTOR_TOPIC: ${EAGLE_EYE_COLLECTOR_TOPIC:-eagle-eye.raw-reports.pl}
