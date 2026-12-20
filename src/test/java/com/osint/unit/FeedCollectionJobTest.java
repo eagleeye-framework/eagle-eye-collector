@@ -175,7 +175,7 @@ class FeedCollectionJobTest {
             context.register(FeedCollectionConfiguration.class);
             context.refresh();
             context.getBean(FeedCollectionJob.class).collect().block(Duration.ofSeconds(2));
-            assertEquals(List.of("radio-piekary", "slaska-policja"), collected);
+            assertEquals(registry.sources().stream().map(source -> source.sourceId()).toList(), collected);
         }
     }
 

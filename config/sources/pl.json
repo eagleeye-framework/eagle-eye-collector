@@ -27,6 +27,622 @@
         "regionId": "slaskie",
         "cityId": null
       }
+    },
+    {
+      "sourceId": "city-krakow",
+      "displayName": "Magiczny Kraków – aktualności",
+      "endpoint": "https://www.krakow.pl/feeds/rss/komunikaty/26",
+      "publisherClassification": "OFFICIAL",
+      "channel": "RSS",
+      "deliveryMode": "POLL",
+      "coverage": {
+        "scope": "CITY",
+        "nationId": "pl",
+        "regionId": "malopolskie",
+        "cityId": "krakow"
+      }
+    },
+    {
+      "sourceId": "city-wroclaw",
+      "displayName": "Wrocław – informacje dla mieszkańca",
+      "endpoint": "https://www.wroclaw.pl/dla-mieszkanca/rss",
+      "publisherClassification": "OFFICIAL",
+      "channel": "RSS",
+      "deliveryMode": "POLL",
+      "coverage": {
+        "scope": "CITY",
+        "nationId": "pl",
+        "regionId": "dolnoslaskie",
+        "cityId": "wroclaw"
+      }
+    },
+    {
+      "sourceId": "gdansk-zawsze-pomorze",
+      "displayName": "Zawsze Pomorze",
+      "endpoint": "https://www.zawszepomorze.pl/rss/articles/pl",
+      "publisherClassification": "UNOFFICIAL",
+      "channel": "RSS",
+      "deliveryMode": "POLL",
+      "coverage": {
+        "scope": "REGION",
+        "nationId": "pl",
+        "regionId": "pomorskie",
+        "cityId": null
+      }
+    },
+    {
+      "sourceId": "kalisz24",
+      "displayName": "Kalisz24 INFO",
+      "endpoint": "https://kalisz24.info.pl/feed/",
+      "publisherClassification": "UNOFFICIAL",
+      "channel": "RSS",
+      "deliveryMode": "POLL",
+      "coverage": {
+        "scope": "CITY",
+        "nationId": "pl",
+        "regionId": "wielkopolskie",
+        "cityId": "kalisz"
+      }
+    },
+    {
+      "sourceId": "kielce-ckinfo",
+      "displayName": "CKinfo.pl",
+      "endpoint": "https://ckinfo.pl/feed/",
+      "publisherClassification": "UNOFFICIAL",
+      "channel": "RSS",
+      "deliveryMode": "POLL",
+      "coverage": {
+        "scope": "REGION",
+        "nationId": "pl",
+        "regionId": "swietokrzyskie",
+        "cityId": null
+      }
+    },
+    {
+      "sourceId": "krknews",
+      "displayName": "KRKnews",
+      "endpoint": "https://krknews.pl/feed/",
+      "publisherClassification": "UNOFFICIAL",
+      "channel": "RSS",
+      "deliveryMode": "POLL",
+      "coverage": {
+        "scope": "CITY",
+        "nationId": "pl",
+        "regionId": "malopolskie",
+        "cityId": "krakow"
+      }
+    },
+    {
+      "sourceId": "lublin112",
+      "displayName": "Lublin112.pl",
+      "endpoint": "https://www.lublin112.pl/feed/",
+      "publisherClassification": "UNOFFICIAL",
+      "channel": "RSS",
+      "deliveryMode": "POLL",
+      "coverage": {
+        "scope": "REGION",
+        "nationId": "pl",
+        "regionId": "lubelskie",
+        "cityId": null
+      }
+    },
+    {
+      "sourceId": "nadmorski24",
+      "displayName": "Nadmorski24.pl – wiadomości",
+      "endpoint": "https://nadmorski24.pl/rss/news",
+      "publisherClassification": "UNOFFICIAL",
+      "channel": "RSS",
+      "deliveryMode": "POLL",
+      "coverage": {
+        "scope": "REGION",
+        "nationId": "pl",
+        "regionId": "pomorskie",
+        "cityId": null
+      }
+    },
+    {
+      "sourceId": "notes-from-poland",
+      "displayName": "Notes from Poland",
+      "endpoint": "https://notesfrompoland.com/feed/",
+      "publisherClassification": "UNOFFICIAL",
+      "channel": "RSS",
+      "deliveryMode": "POLL",
+      "coverage": {
+        "scope": "NATION",
+        "nationId": "pl",
+        "regionId": null,
+        "cityId": null
+      }
+    },
+    {
+      "sourceId": "oko-press",
+      "displayName": "OKO.press",
+      "endpoint": "https://oko.press/feed",
+      "publisherClassification": "UNOFFICIAL",
+      "channel": "RSS",
+      "deliveryMode": "POLL",
+      "coverage": {
+        "scope": "NATION",
+        "nationId": "pl",
+        "regionId": null,
+        "cityId": null
+      }
+    },
+    {
+      "sourceId": "poznan-codzienny",
+      "displayName": "Codzienny Poznań",
+      "endpoint": "https://codziennypoznan.pl/feed/",
+      "publisherClassification": "UNOFFICIAL",
+      "channel": "RSS",
+      "deliveryMode": "POLL",
+      "coverage": {
+        "scope": "CITY",
+        "nationId": "pl",
+        "regionId": "wielkopolskie",
+        "cityId": "poznan"
+      }
+    },
+    {
+      "sourceId": "radio-90",
+      "displayName": "Radio 90",
+      "endpoint": "https://www.radio90.pl/feed",
+      "publisherClassification": "UNOFFICIAL",
+      "channel": "RSS",
+      "deliveryMode": "POLL",
+      "coverage": {
+        "scope": "REGION",
+        "nationId": "pl",
+        "regionId": "slaskie",
+        "cityId": null
+      }
+    },
+    {
+      "sourceId": "radio-bielsko",
+      "displayName": "Radio BIELSKO",
+      "endpoint": "https://www.radiobielsko.pl/feed/",
+      "publisherClassification": "UNOFFICIAL",
+      "channel": "RSS",
+      "deliveryMode": "POLL",
+      "coverage": {
+        "scope": "REGION",
+        "nationId": "pl",
+        "regionId": "slaskie",
+        "cityId": null
+      }
+    },
+    {
+      "sourceId": "radio-gdansk",
+      "displayName": "Radio Gdańsk",
+      "endpoint": "https://radiogdansk.pl/feed/",
+      "publisherClassification": "UNOFFICIAL",
+      "channel": "RSS",
+      "deliveryMode": "POLL",
+      "coverage": {
+        "scope": "REGION",
+        "nationId": "pl",
+        "regionId": "pomorskie",
+        "cityId": null
+      }
+    },
+    {
+      "sourceId": "radio-lublin",
+      "displayName": "Radio Lublin",
+      "endpoint": "https://radio.lublin.pl/feed/",
+      "publisherClassification": "UNOFFICIAL",
+      "channel": "RSS",
+      "deliveryMode": "POLL",
+      "coverage": {
+        "scope": "REGION",
+        "nationId": "pl",
+        "regionId": "lubelskie",
+        "cityId": null
+      }
+    },
+    {
+      "sourceId": "rzeszow-news",
+      "displayName": "Rzeszów News",
+      "endpoint": "https://rzeszow-news.pl/feed/",
+      "publisherClassification": "UNOFFICIAL",
+      "channel": "RSS",
+      "deliveryMode": "POLL",
+      "coverage": {
+        "scope": "REGION",
+        "nationId": "pl",
+        "regionId": "podkarpackie",
+        "cityId": null
+      }
+    },
+    {
+      "sourceId": "tvn24-polska",
+      "displayName": "TVN24 Polska",
+      "endpoint": "https://tvn24.pl/polska.xml",
+      "publisherClassification": "UNOFFICIAL",
+      "channel": "RSS",
+      "deliveryMode": "POLL",
+      "coverage": {
+        "scope": "NATION",
+        "nationId": "pl",
+        "regionId": null,
+        "cityId": null
+      }
+    },
+    {
+      "sourceId": "tvn24-warszawa",
+      "displayName": "TVN24 Warszawa",
+      "endpoint": "https://tvn24.pl/tvnwarszawa.xml",
+      "publisherClassification": "UNOFFICIAL",
+      "channel": "RSS",
+      "deliveryMode": "POLL",
+      "coverage": {
+        "scope": "CITY",
+        "nationId": "pl",
+        "regionId": "mazowieckie",
+        "cityId": "warszawa"
+      }
+    },
+    {
+      "sourceId": "tvs",
+      "displayName": "TVS",
+      "endpoint": "https://tvs.pl/feed/",
+      "publisherClassification": "UNOFFICIAL",
+      "channel": "RSS",
+      "deliveryMode": "POLL",
+      "coverage": {
+        "scope": "REGION",
+        "nationId": "pl",
+        "regionId": "slaskie",
+        "cityId": null
+      }
+    },
+    {
+      "sourceId": "wielkopolska-office",
+      "displayName": "Urząd Marszałkowski Województwa Wielkopolskiego",
+      "endpoint": "https://www.umww.pl/rss_aktualnosci_urzedu.xml",
+      "publisherClassification": "OFFICIAL",
+      "channel": "RSS",
+      "deliveryMode": "POLL",
+      "coverage": {
+        "scope": "REGION",
+        "nationId": "pl",
+        "regionId": "wielkopolskie",
+        "cityId": null
+      }
+    },
+    {
+      "sourceId": "wroclife",
+      "displayName": "Wroclife",
+      "endpoint": "https://wroclife.pl/feed/",
+      "publisherClassification": "UNOFFICIAL",
+      "channel": "RSS",
+      "deliveryMode": "POLL",
+      "coverage": {
+        "scope": "CITY",
+        "nationId": "pl",
+        "regionId": "dolnoslaskie",
+        "cityId": "wroclaw"
+      }
+    },
+    {
+      "sourceId": "wschodni24",
+      "displayName": "Wschodni24.pl",
+      "endpoint": "https://wschodni24.pl/feed/",
+      "publisherClassification": "UNOFFICIAL",
+      "channel": "RSS",
+      "deliveryMode": "POLL",
+      "coverage": {
+        "scope": "REGION",
+        "nationId": "pl",
+        "regionId": "lubelskie",
+        "cityId": null
+      }
+    },
+    {
+      "sourceId": "wyborcza-bialystok",
+      "displayName": "Wyborcza.pl – Białystok",
+      "endpoint": "https://bialystok.wyborcza.pl/pub/rss/bialystok.xml",
+      "publisherClassification": "UNOFFICIAL",
+      "channel": "RSS",
+      "deliveryMode": "POLL",
+      "coverage": {
+        "scope": "CITY",
+        "nationId": "pl",
+        "regionId": "podlaskie",
+        "cityId": "bialystok"
+      }
+    },
+    {
+      "sourceId": "wyborcza-bielsko-biala",
+      "displayName": "Wyborcza.pl – Bielsko-Biała",
+      "endpoint": "https://bielskobiala.wyborcza.pl/pub/rss/bielskobiala.xml",
+      "publisherClassification": "UNOFFICIAL",
+      "channel": "RSS",
+      "deliveryMode": "POLL",
+      "coverage": {
+        "scope": "CITY",
+        "nationId": "pl",
+        "regionId": "slaskie",
+        "cityId": "bielsko-biala"
+      }
+    },
+    {
+      "sourceId": "wyborcza-bydgoszcz",
+      "displayName": "Wyborcza.pl – Bydgoszcz",
+      "endpoint": "https://bydgoszcz.wyborcza.pl/pub/rss/bydgoszcz.xml",
+      "publisherClassification": "UNOFFICIAL",
+      "channel": "RSS",
+      "deliveryMode": "POLL",
+      "coverage": {
+        "scope": "CITY",
+        "nationId": "pl",
+        "regionId": "kujawsko-pomorskie",
+        "cityId": "bydgoszcz"
+      }
+    },
+    {
+      "sourceId": "wyborcza-czestochowa",
+      "displayName": "Wyborcza.pl – Częstochowa",
+      "endpoint": "https://czestochowa.wyborcza.pl/pub/rss/czestochowa.xml",
+      "publisherClassification": "UNOFFICIAL",
+      "channel": "RSS",
+      "deliveryMode": "POLL",
+      "coverage": {
+        "scope": "CITY",
+        "nationId": "pl",
+        "regionId": "slaskie",
+        "cityId": "czestochowa"
+      }
+    },
+    {
+      "sourceId": "wyborcza-gorzow-wielkopolski",
+      "displayName": "Wyborcza.pl – Gorzów Wielkopolski",
+      "endpoint": "https://gorzow.wyborcza.pl/pub/rss/gorzow.xml",
+      "publisherClassification": "UNOFFICIAL",
+      "channel": "RSS",
+      "deliveryMode": "POLL",
+      "coverage": {
+        "scope": "CITY",
+        "nationId": "pl",
+        "regionId": "lubuskie",
+        "cityId": "gorzow-wielkopolski"
+      }
+    },
+    {
+      "sourceId": "wyborcza-katowice",
+      "displayName": "Wyborcza.pl – Katowice",
+      "endpoint": "https://katowice.wyborcza.pl/pub/rss/katowice.xml",
+      "publisherClassification": "UNOFFICIAL",
+      "channel": "RSS",
+      "deliveryMode": "POLL",
+      "coverage": {
+        "scope": "CITY",
+        "nationId": "pl",
+        "regionId": "slaskie",
+        "cityId": "katowice"
+      }
+    },
+    {
+      "sourceId": "wyborcza-kielce",
+      "displayName": "Wyborcza.pl – Kielce",
+      "endpoint": "https://kielce.wyborcza.pl/pub/rss/kielce.xml",
+      "publisherClassification": "UNOFFICIAL",
+      "channel": "RSS",
+      "deliveryMode": "POLL",
+      "coverage": {
+        "scope": "CITY",
+        "nationId": "pl",
+        "regionId": "swietokrzyskie",
+        "cityId": "kielce"
+      }
+    },
+    {
+      "sourceId": "wyborcza-krakow",
+      "displayName": "Wyborcza.pl – Kraków",
+      "endpoint": "https://krakow.wyborcza.pl/pub/rss/krakow.xml",
+      "publisherClassification": "UNOFFICIAL",
+      "channel": "RSS",
+      "deliveryMode": "POLL",
+      "coverage": {
+        "scope": "CITY",
+        "nationId": "pl",
+        "regionId": "malopolskie",
+        "cityId": "krakow"
+      }
+    },
+    {
+      "sourceId": "wyborcza-lodz",
+      "displayName": "Wyborcza.pl – Łódź",
+      "endpoint": "https://lodz.wyborcza.pl/pub/rss/lodz.xml",
+      "publisherClassification": "UNOFFICIAL",
+      "channel": "RSS",
+      "deliveryMode": "POLL",
+      "coverage": {
+        "scope": "CITY",
+        "nationId": "pl",
+        "regionId": "lodzkie",
+        "cityId": "lodz"
+      }
+    },
+    {
+      "sourceId": "wyborcza-lublin",
+      "displayName": "Wyborcza.pl – Lublin",
+      "endpoint": "https://lublin.wyborcza.pl/pub/rss/lublin.xml",
+      "publisherClassification": "UNOFFICIAL",
+      "channel": "RSS",
+      "deliveryMode": "POLL",
+      "coverage": {
+        "scope": "CITY",
+        "nationId": "pl",
+        "regionId": "lubelskie",
+        "cityId": "lublin"
+      }
+    },
+    {
+      "sourceId": "wyborcza-olsztyn",
+      "displayName": "Wyborcza.pl – Olsztyn",
+      "endpoint": "https://olsztyn.wyborcza.pl/pub/rss/olsztyn.xml",
+      "publisherClassification": "UNOFFICIAL",
+      "channel": "RSS",
+      "deliveryMode": "POLL",
+      "coverage": {
+        "scope": "CITY",
+        "nationId": "pl",
+        "regionId": "warminsko-mazurskie",
+        "cityId": "olsztyn"
+      }
+    },
+    {
+      "sourceId": "wyborcza-opole",
+      "displayName": "Wyborcza.pl – Opole",
+      "endpoint": "https://opole.wyborcza.pl/pub/rss/opole.xml",
+      "publisherClassification": "UNOFFICIAL",
+      "channel": "RSS",
+      "deliveryMode": "POLL",
+      "coverage": {
+        "scope": "CITY",
+        "nationId": "pl",
+        "regionId": "opolskie",
+        "cityId": "opole"
+      }
+    },
+    {
+      "sourceId": "wyborcza-plock",
+      "displayName": "Wyborcza.pl – Płock",
+      "endpoint": "https://plock.wyborcza.pl/pub/rss/plock.xml",
+      "publisherClassification": "UNOFFICIAL",
+      "channel": "RSS",
+      "deliveryMode": "POLL",
+      "coverage": {
+        "scope": "CITY",
+        "nationId": "pl",
+        "regionId": "mazowieckie",
+        "cityId": "plock"
+      }
+    },
+    {
+      "sourceId": "wyborcza-poznan",
+      "displayName": "Wyborcza.pl – Poznań",
+      "endpoint": "https://poznan.wyborcza.pl/pub/rss/poznan.xml",
+      "publisherClassification": "UNOFFICIAL",
+      "channel": "RSS",
+      "deliveryMode": "POLL",
+      "coverage": {
+        "scope": "CITY",
+        "nationId": "pl",
+        "regionId": "wielkopolskie",
+        "cityId": "poznan"
+      }
+    },
+    {
+      "sourceId": "wyborcza-radom",
+      "displayName": "Wyborcza.pl – Radom",
+      "endpoint": "https://radom.wyborcza.pl/pub/rss/radom.xml",
+      "publisherClassification": "UNOFFICIAL",
+      "channel": "RSS",
+      "deliveryMode": "POLL",
+      "coverage": {
+        "scope": "CITY",
+        "nationId": "pl",
+        "regionId": "mazowieckie",
+        "cityId": "radom"
+      }
+    },
+    {
+      "sourceId": "wyborcza-rzeszow",
+      "displayName": "Wyborcza.pl – Rzeszów",
+      "endpoint": "https://rzeszow.wyborcza.pl/pub/rss/rzeszow.xml",
+      "publisherClassification": "UNOFFICIAL",
+      "channel": "RSS",
+      "deliveryMode": "POLL",
+      "coverage": {
+        "scope": "CITY",
+        "nationId": "pl",
+        "regionId": "podkarpackie",
+        "cityId": "rzeszow"
+      }
+    },
+    {
+      "sourceId": "wyborcza-szczecin",
+      "displayName": "Wyborcza.pl – Szczecin",
+      "endpoint": "https://szczecin.wyborcza.pl/pub/rss/szczecin.xml",
+      "publisherClassification": "UNOFFICIAL",
+      "channel": "RSS",
+      "deliveryMode": "POLL",
+      "coverage": {
+        "scope": "CITY",
+        "nationId": "pl",
+        "regionId": "zachodniopomorskie",
+        "cityId": "szczecin"
+      }
+    },
+    {
+      "sourceId": "wyborcza-torun",
+      "displayName": "Wyborcza.pl – Toruń",
+      "endpoint": "https://torun.wyborcza.pl/pub/rss/torun.xml",
+      "publisherClassification": "UNOFFICIAL",
+      "channel": "RSS",
+      "deliveryMode": "POLL",
+      "coverage": {
+        "scope": "CITY",
+        "nationId": "pl",
+        "regionId": "kujawsko-pomorskie",
+        "cityId": "torun"
+      }
+    },
+    {
+      "sourceId": "wyborcza-trojmiasto",
+      "displayName": "Wyborcza.pl – Trójmiasto",
+      "endpoint": "https://trojmiasto.wyborcza.pl/pub/rss/trojmiasto.xml",
+      "publisherClassification": "UNOFFICIAL",
+      "channel": "RSS",
+      "deliveryMode": "POLL",
+      "coverage": {
+        "scope": "REGION",
+        "nationId": "pl",
+        "regionId": "pomorskie",
+        "cityId": null
+      }
+    },
+    {
+      "sourceId": "wyborcza-warszawa",
+      "displayName": "Wyborcza.pl – Warszawa",
+      "endpoint": "https://warszawa.wyborcza.pl/pub/rss/warszawa.xml",
+      "publisherClassification": "UNOFFICIAL",
+      "channel": "RSS",
+      "deliveryMode": "POLL",
+      "coverage": {
+        "scope": "CITY",
+        "nationId": "pl",
+        "regionId": "mazowieckie",
+        "cityId": "warszawa"
+      }
+    },
+    {
+      "sourceId": "wyborcza-wroclaw",
+      "displayName": "Wyborcza.pl – Wrocław",
+      "endpoint": "https://wroclaw.wyborcza.pl/pub/rss/wroclaw.xml",
+      "publisherClassification": "UNOFFICIAL",
+      "channel": "RSS",
+      "deliveryMode": "POLL",
+      "coverage": {
+        "scope": "CITY",
+        "nationId": "pl",
+        "regionId": "dolnoslaskie",
+        "cityId": "wroclaw"
+      }
+    },
+    {
+      "sourceId": "wyborcza-zielona-gora",
+      "displayName": "Wyborcza.pl – Zielona Góra",
+      "endpoint": "https://zielonagora.wyborcza.pl/pub/rss/zielona.xml",
+      "publisherClassification": "UNOFFICIAL",
+      "channel": "RSS",
+      "deliveryMode": "POLL",
+      "coverage": {
+        "scope": "CITY",
+        "nationId": "pl",
+        "regionId": "lubuskie",
+        "cityId": "zielona-gora"
+      }
     }
   ]
 }
