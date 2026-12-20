@@ -4,6 +4,7 @@
 !config/
 !config/sources/
 !config/sources/pl.json
+!config/sources/it.json
 !mvnw
 !.mvn/
 !.mvn/**
