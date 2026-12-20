@@ -36,7 +36,10 @@ public class RssFeedListener {
     public RssFeedListener(WebClient.Builder builder, RawItemPublisher publisher,
                            CollectorProperties collector, RssReportMapper mapper,
                            XmlMapper xmlMapper) {
-        this.webClient = builder.build();
+        // Free long-form feeds can exceed WebClient's default 256 KiB buffer.
+        this.webClient = builder.clone()
+                .codecs(codecs -> codecs.defaultCodecs().maxInMemorySize(1024 * 1024))
+                .build();
         this.publisher = publisher;
         this.collector = collector;
         this.mapper = mapper;

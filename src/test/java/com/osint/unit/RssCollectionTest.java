@@ -49,22 +49,64 @@ class RssCollectionTest {
     }
 
     @Test
-    void italianOfficialRegistryIsNationalUniqueAndScopedToItaly() throws Exception {
+    void italianRegistryHasUniqueFreeSourcesAndParentScopedCoverage() throws Exception {
         var collector = new CollectorProperties("it", "eagle-eye.raw-reports.it", List.of());
         var sources = new SourceRegistry(collector, JsonMapper.builder().build(), new DefaultResourceLoader(),
                 "classpath:config/sources/it.json").sources();
-        assertEquals(5, sources.size());
+        assertTrue(sources.size() >= 31);
+        var regions = new HashSet<String>();
+        var institutions = java.util.Set.of("governo-news", "protezione-civile-news", "protezione-civile-press",
+                "protezione-civile-criticity", "protezione-civile-weather", "ingv-news");
+        var restricted = java.util.Set.of("il-post", "il-fatto", "internazionale-italia", "domani-news",
+                "il-sole-italia", "il-sole-politica", "il-sole-parlamento", "il-sole-economia");
         assertEquals(sources.size(), sources.stream().map(source -> source.sourceId()).distinct().count());
         assertEquals(sources.size(), sources.stream().map(source -> source.endpoint()).distinct().count());
         for (var source : sources) {
             assertEquals(SourceChannel.RSS, source.channel());
             assertEquals(DeliveryMode.POLL, source.deliveryMode());
-            assertEquals(com.osint.source.PublisherClassification.OFFICIAL, source.publisherClassification());
+            assertFalse(restricted.contains(source.sourceId()));
+            assertEquals(institutions.contains(source.sourceId())
+                    ? com.osint.source.PublisherClassification.OFFICIAL
+                    : com.osint.source.PublisherClassification.UNOFFICIAL, source.publisherClassification());
             assertEquals("https", source.endpoint().getScheme());
             assertEquals("it", source.coverage().nationId());
-            assertEquals(GeographicScope.NATION, source.coverage().scope());
-            assertNull(source.coverage().regionId());
-            assertNull(source.coverage().cityId());
+            var coverage = source.coverage();
+            assertEquals(coverage.scope() == GeographicScope.NATION, coverage.regionId() == null);
+            assertEquals(coverage.scope() == GeographicScope.CITY, coverage.cityId() != null);
+            if (coverage.regionId() != null) regions.add(coverage.regionId());
+        }
+        assertEquals(20, regions.size());
+    }
+
+    @Test
+    void acceptsFreeLongFormRssLargerThanTheDefaultCodecBuffer() throws Exception {
+        var description = "x".repeat(300 * 1024);
+        var body = ("<rss><channel><item><title>Free long-form report</title><description>" + description
+                + "</description><pubDate>Sun, 20 Dec 2026 10:00:00 +0000</pubDate></item></channel></rss>")
+                .getBytes(java.nio.charset.StandardCharsets.UTF_8);
+        var server = com.sun.net.httpserver.HttpServer.create(new java.net.InetSocketAddress("127.0.0.1", 0), 0);
+        server.createContext("/feed", exchange -> {
+            try (exchange) {
+                exchange.getResponseHeaders().add("Content-Type", "application/rss+xml");
+                exchange.sendResponseHeaders(200, body.length);
+                exchange.getResponseBody().write(body);
+            }
+        });
+        server.start();
+        try {
+            var collector = new CollectorProperties("it", "eagle-eye.raw-reports.it", List.of());
+            var source = com.osint.source.SourceMetadata.builder().sourceId("large-free-feed")
+                    .endpoint(java.net.URI.create("http://127.0.0.1:" + server.getAddress().getPort() + "/feed"))
+                    .channel(SourceChannel.RSS).deliveryMode(DeliveryMode.POLL).build();
+            var listener = new RssFeedListener(WebClient.builder(), report -> Mono.empty(), collector,
+                    Mappers.getMapper(RssReportMapper.class), XmlMapper.builder().build());
+            var reports = listener.collectRss(List.of(source),
+                    new RequestedArea(GeographicScope.NATION, "it", null, null)).block(Duration.ofSeconds(10));
+            assertNotNull(reports);
+            assertEquals(1, reports.size());
+            assertEquals(description, reports.getFirst().rssItem().description());
+        } finally {
+            server.stop(0);
         }
     }
 
