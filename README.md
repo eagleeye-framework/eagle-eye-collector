@@ -294,3 +294,25 @@ the news window or be cancelled sooner: do not infer active status from recency.
 
 See [official-source research](docs/research/official-government-sources.md) for
 verified endpoints, limitations and the next government/parliament/RCB adapters.
+
+## Expanded free Italian coverage
+
+The Italy registry now has 31 feeds: the existing five government/Civil Protection
+feeds plus 26 free national, regional, city and scientific feeds. Added publishers
+include Open, Valigia Blu, Today/Citynews editions, AostaSera, Potenza News,
+Cosenza Channel, SardiniaPost, Molise Network, isNews and INGVterremoti. Local/regional
+publisher coverage spans all 20 Italian regions. Feeds and two sampled linked articles
+per addition were checked without accounts or payment; publisher policies can change.
+Paywall-focused, broken and unsupported-format candidates were left out. This is a
+curated source list, not a runtime article-access or credibility guarantee.
+
+RSS response buffering is capped at 1 MiB so the checked Valigia Blu feed fits.
+Original RSS fields, source attribution and publication offsets remain intact. No
+full-article crawler or warning processor is added. See
+[verified source inventory](docs/research/italian-free-sources.md) and
+[the in-memory CAP bulletin extraction proposal](docs/research/civil-protection-bulletin.md).
+
+Eagle Eye's companion Italian location rules cover sourced city names and aliases;
+they must be deployed and the Italy GeoNames file imported separately for live markers.
+Civil Protection alert-zone codes are not city IDs; structured hazard overlays remain
+separate work. Existing server configuration and disabled-by-default collection stay intact.

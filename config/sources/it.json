@@ -69,6 +69,370 @@
         "regionId": null,
         "cityId": null
       }
+    },
+    {
+      "sourceId": "open-news",
+      "displayName": "Open",
+      "endpoint": "https://www.open.online/feed/",
+      "publisherClassification": "UNOFFICIAL",
+      "channel": "RSS",
+      "deliveryMode": "POLL",
+      "coverage": {
+        "scope": "NATION",
+        "nationId": "it",
+        "regionId": null,
+        "cityId": null
+      }
+    },
+    {
+      "sourceId": "valigia-blu",
+      "displayName": "Valigia Blu",
+      "endpoint": "https://www.valigiablu.it/feed/",
+      "publisherClassification": "UNOFFICIAL",
+      "channel": "RSS",
+      "deliveryMode": "POLL",
+      "coverage": {
+        "scope": "NATION",
+        "nationId": "it",
+        "regionId": null,
+        "cityId": null
+      }
+    },
+    {
+      "sourceId": "today-news",
+      "displayName": "Today",
+      "endpoint": "https://www.today.it/rss",
+      "publisherClassification": "UNOFFICIAL",
+      "channel": "RSS",
+      "deliveryMode": "POLL",
+      "coverage": {
+        "scope": "NATION",
+        "nationId": "it",
+        "regionId": null,
+        "cityId": null
+      }
+    },
+    {
+      "sourceId": "citynews-roma",
+      "displayName": "RomaToday",
+      "endpoint": "https://www.romatoday.it/rss",
+      "publisherClassification": "UNOFFICIAL",
+      "channel": "RSS",
+      "deliveryMode": "POLL",
+      "coverage": {
+        "scope": "CITY",
+        "nationId": "it",
+        "regionId": "lazio",
+        "cityId": "roma"
+      }
+    },
+    {
+      "sourceId": "citynews-milano",
+      "displayName": "MilanoToday",
+      "endpoint": "https://www.milanotoday.it/rss",
+      "publisherClassification": "UNOFFICIAL",
+      "channel": "RSS",
+      "deliveryMode": "POLL",
+      "coverage": {
+        "scope": "CITY",
+        "nationId": "it",
+        "regionId": "lombardia",
+        "cityId": "milano"
+      }
+    },
+    {
+      "sourceId": "citynews-napoli",
+      "displayName": "NapoliToday",
+      "endpoint": "https://www.napolitoday.it/rss",
+      "publisherClassification": "UNOFFICIAL",
+      "channel": "RSS",
+      "deliveryMode": "POLL",
+      "coverage": {
+        "scope": "CITY",
+        "nationId": "it",
+        "regionId": "campania",
+        "cityId": "napoli"
+      }
+    },
+    {
+      "sourceId": "citynews-genova",
+      "displayName": "GenovaToday",
+      "endpoint": "https://www.genovatoday.it/rss",
+      "publisherClassification": "UNOFFICIAL",
+      "channel": "RSS",
+      "deliveryMode": "POLL",
+      "coverage": {
+        "scope": "CITY",
+        "nationId": "it",
+        "regionId": "liguria",
+        "cityId": "genova"
+      }
+    },
+    {
+      "sourceId": "citynews-torino",
+      "displayName": "TorinoToday",
+      "endpoint": "https://www.torinotoday.it/rss",
+      "publisherClassification": "UNOFFICIAL",
+      "channel": "RSS",
+      "deliveryMode": "POLL",
+      "coverage": {
+        "scope": "CITY",
+        "nationId": "it",
+        "regionId": "piemonte",
+        "cityId": "torino"
+      }
+    },
+    {
+      "sourceId": "citynews-bologna",
+      "displayName": "BolognaToday",
+      "endpoint": "https://www.bolognatoday.it/rss",
+      "publisherClassification": "UNOFFICIAL",
+      "channel": "RSS",
+      "deliveryMode": "POLL",
+      "coverage": {
+        "scope": "CITY",
+        "nationId": "it",
+        "regionId": "emilia-romagna",
+        "cityId": "bologna"
+      }
+    },
+    {
+      "sourceId": "citynews-firenze",
+      "displayName": "FirenzeToday",
+      "endpoint": "https://www.firenzetoday.it/rss",
+      "publisherClassification": "UNOFFICIAL",
+      "channel": "RSS",
+      "deliveryMode": "POLL",
+      "coverage": {
+        "scope": "CITY",
+        "nationId": "it",
+        "regionId": "toscana",
+        "cityId": "firenze"
+      }
+    },
+    {
+      "sourceId": "citynews-venezia",
+      "displayName": "VeneziaToday",
+      "endpoint": "https://www.veneziatoday.it/rss",
+      "publisherClassification": "UNOFFICIAL",
+      "channel": "RSS",
+      "deliveryMode": "POLL",
+      "coverage": {
+        "scope": "CITY",
+        "nationId": "it",
+        "regionId": "veneto",
+        "cityId": "venezia"
+      }
+    },
+    {
+      "sourceId": "citynews-trieste",
+      "displayName": "TriestePrima",
+      "endpoint": "https://www.triesteprima.it/rss",
+      "publisherClassification": "UNOFFICIAL",
+      "channel": "RSS",
+      "deliveryMode": "POLL",
+      "coverage": {
+        "scope": "CITY",
+        "nationId": "it",
+        "regionId": "friuli-venezia-giulia",
+        "cityId": "trieste"
+      }
+    },
+    {
+      "sourceId": "citynews-bari",
+      "displayName": "BariToday",
+      "endpoint": "https://www.baritoday.it/rss",
+      "publisherClassification": "UNOFFICIAL",
+      "channel": "RSS",
+      "deliveryMode": "POLL",
+      "coverage": {
+        "scope": "CITY",
+        "nationId": "it",
+        "regionId": "puglia",
+        "cityId": "bari"
+      }
+    },
+    {
+      "sourceId": "citynews-palermo",
+      "displayName": "PalermoToday",
+      "endpoint": "https://www.palermotoday.it/rss",
+      "publisherClassification": "UNOFFICIAL",
+      "channel": "RSS",
+      "deliveryMode": "POLL",
+      "coverage": {
+        "scope": "CITY",
+        "nationId": "it",
+        "regionId": "sicilia",
+        "cityId": "palermo"
+      }
+    },
+    {
+      "sourceId": "citynews-catania",
+      "displayName": "CataniaToday",
+      "endpoint": "https://www.cataniatoday.it/rss",
+      "publisherClassification": "UNOFFICIAL",
+      "channel": "RSS",
+      "deliveryMode": "POLL",
+      "coverage": {
+        "scope": "CITY",
+        "nationId": "it",
+        "regionId": "sicilia",
+        "cityId": "catania"
+      }
+    },
+    {
+      "sourceId": "citynews-perugia",
+      "displayName": "PerugiaToday",
+      "endpoint": "https://www.perugiatoday.it/rss",
+      "publisherClassification": "UNOFFICIAL",
+      "channel": "RSS",
+      "deliveryMode": "POLL",
+      "coverage": {
+        "scope": "CITY",
+        "nationId": "it",
+        "regionId": "umbria",
+        "cityId": "perugia"
+      }
+    },
+    {
+      "sourceId": "citynews-ancona",
+      "displayName": "AnconaToday",
+      "endpoint": "https://www.anconatoday.it/rss",
+      "publisherClassification": "UNOFFICIAL",
+      "channel": "RSS",
+      "deliveryMode": "POLL",
+      "coverage": {
+        "scope": "CITY",
+        "nationId": "it",
+        "regionId": "marche",
+        "cityId": "ancona"
+      }
+    },
+    {
+      "sourceId": "citynews-trento",
+      "displayName": "TrentoToday",
+      "endpoint": "https://www.trentotoday.it/rss",
+      "publisherClassification": "UNOFFICIAL",
+      "channel": "RSS",
+      "deliveryMode": "POLL",
+      "coverage": {
+        "scope": "CITY",
+        "nationId": "it",
+        "regionId": "trentino-alto-adige",
+        "cityId": "trento"
+      }
+    },
+    {
+      "sourceId": "citynews-pescara",
+      "displayName": "IlPescara",
+      "endpoint": "https://www.ilpescara.it/rss",
+      "publisherClassification": "UNOFFICIAL",
+      "channel": "RSS",
+      "deliveryMode": "POLL",
+      "coverage": {
+        "scope": "CITY",
+        "nationId": "it",
+        "regionId": "abruzzo",
+        "cityId": "pescara"
+      }
+    },
+    {
+      "sourceId": "aosta-sera",
+      "displayName": "AostaSera",
+      "endpoint": "https://aostasera.it/feed/",
+      "publisherClassification": "UNOFFICIAL",
+      "channel": "RSS",
+      "deliveryMode": "POLL",
+      "coverage": {
+        "scope": "REGION",
+        "nationId": "it",
+        "regionId": "valle-d-aosta",
+        "cityId": null
+      }
+    },
+    {
+      "sourceId": "potenza-news",
+      "displayName": "Potenza News",
+      "endpoint": "https://www.potenzanews.net/feed/",
+      "publisherClassification": "UNOFFICIAL",
+      "channel": "RSS",
+      "deliveryMode": "POLL",
+      "coverage": {
+        "scope": "CITY",
+        "nationId": "it",
+        "regionId": "basilicata",
+        "cityId": "potenza"
+      }
+    },
+    {
+      "sourceId": "cosenza-channel",
+      "displayName": "Cosenza Channel",
+      "endpoint": "https://www.cosenzachannel.it/sitemaps/cosenza/rss",
+      "publisherClassification": "UNOFFICIAL",
+      "channel": "RSS",
+      "deliveryMode": "POLL",
+      "coverage": {
+        "scope": "CITY",
+        "nationId": "it",
+        "regionId": "calabria",
+        "cityId": "cosenza"
+      }
+    },
+    {
+      "sourceId": "sardinia-post",
+      "displayName": "SardiniaPost",
+      "endpoint": "https://www.sardiniapost.it/feed/",
+      "publisherClassification": "UNOFFICIAL",
+      "channel": "RSS",
+      "deliveryMode": "POLL",
+      "coverage": {
+        "scope": "REGION",
+        "nationId": "it",
+        "regionId": "sardegna",
+        "cityId": null
+      }
+    },
+    {
+      "sourceId": "ingv-news",
+      "displayName": "INGVterremoti – approfondimenti",
+      "endpoint": "https://ingvterremoti.com/feed/",
+      "publisherClassification": "OFFICIAL",
+      "channel": "RSS",
+      "deliveryMode": "POLL",
+      "coverage": {
+        "scope": "NATION",
+        "nationId": "it",
+        "regionId": null,
+        "cityId": null
+      }
+    },
+    {
+      "sourceId": "molise-network",
+      "displayName": "Molise Network",
+      "endpoint": "https://www.molisenetwork.net/feed/",
+      "publisherClassification": "UNOFFICIAL",
+      "channel": "RSS",
+      "deliveryMode": "POLL",
+      "coverage": {
+        "scope": "REGION",
+        "nationId": "it",
+        "regionId": "molise",
+        "cityId": null
+      }
+    },
+    {
+      "sourceId": "isnews-molise",
+      "displayName": "isNews – Molise",
+      "endpoint": "https://www.isnews.it/feed/",
+      "publisherClassification": "UNOFFICIAL",
+      "channel": "RSS",
+      "deliveryMode": "POLL",
+      "coverage": {
+        "scope": "REGION",
+        "nationId": "it",
+        "regionId": "molise",
+        "cityId": null
+      }
     }
   ]
 }
