@@ -271,3 +271,26 @@ generates notes from merged PRs using `.github/release.yml`. The shared action o
 versioning, download, packaging and publication; this repository owns verification,
 triggers and project-specific notes. Releases identify the verified commit; build
 filenames and application version fields remain those produced by that commit.
+
+## Official politics, events and public warnings
+
+The Polish registry now also includes official UOKiK regulatory/consumer news and
+IMGW-PIB weather updates. These are institutional reports, not a complete political
+situation assessment or a normalized active-alert service. Existing independent
+sources remain available for other perspectives.
+
+The opt-in Italian registry is `classpath:config/sources/it.json`: Governo Italiano
+plus Protezione Civile news, press releases, criticality and weather bulletins.
+Select the registry with `eagle-eye.collector.source-file` in the country's existing
+`SPRING_APPLICATION_JSON`; preserve any other properties. Use `it.json` only with
+the Italian deployment. RSS-only operation needs collection enabled and Kafka;
+keep API search targets empty if no AllNewsAPI credentials are configured. This
+change does not enable collection or modify server environment files.
+
+RSS `pubDate` is preserved as the publication timestamp; `collectedAt` records
+observation time only. The current view uses the last seven publication days;
+recollecting an old report must not make it current. Alerts may remain valid past
+the news window or be cancelled sooner: do not infer active status from recency.
+
+See [official-source research](docs/research/official-government-sources.md) for
+verified endpoints, limitations and the next government/parliament/RCB adapters.

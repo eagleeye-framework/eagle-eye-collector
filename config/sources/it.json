@@ -1,0 +1,74 @@
+{
+  "sources": [
+    {
+      "sourceId": "governo-news",
+      "displayName": "Governo Italiano – notizie",
+      "endpoint": "https://www.governo.it/feed/rss",
+      "publisherClassification": "OFFICIAL",
+      "channel": "RSS",
+      "deliveryMode": "POLL",
+      "coverage": {
+        "scope": "NATION",
+        "nationId": "it",
+        "regionId": null,
+        "cityId": null
+      }
+    },
+    {
+      "sourceId": "protezione-civile-news",
+      "displayName": "Protezione Civile – notizie",
+      "endpoint": "https://api.protezionecivile.it/default/dpcPortalGenerateRss?categoria=notizia",
+      "publisherClassification": "OFFICIAL",
+      "channel": "RSS",
+      "deliveryMode": "POLL",
+      "coverage": {
+        "scope": "NATION",
+        "nationId": "it",
+        "regionId": null,
+        "cityId": null
+      }
+    },
+    {
+      "sourceId": "protezione-civile-press",
+      "displayName": "Protezione Civile – comunicati stampa",
+      "endpoint": "https://api.protezionecivile.it/default/dpcPortalGenerateRss?categoria=comunicato_stampa",
+      "publisherClassification": "OFFICIAL",
+      "channel": "RSS",
+      "deliveryMode": "POLL",
+      "coverage": {
+        "scope": "NATION",
+        "nationId": "it",
+        "regionId": null,
+        "cityId": null
+      }
+    },
+    {
+      "sourceId": "protezione-civile-criticity",
+      "displayName": "Protezione Civile – bollettini di criticità",
+      "endpoint": "https://api.protezionecivile.it/default/dpcPortalGenerateRss?categoria=bollettino_criticita",
+      "publisherClassification": "OFFICIAL",
+      "channel": "RSS",
+      "deliveryMode": "POLL",
+      "coverage": {
+        "scope": "NATION",
+        "nationId": "it",
+        "regionId": null,
+        "cityId": null
+      }
+    },
+    {
+      "sourceId": "protezione-civile-weather",
+      "displayName": "Protezione Civile – bollettini di vigilanza meteo nazionale",
+      "endpoint": "https://api.protezionecivile.it/default/dpcPortalGenerateRss?categoria=bollettino_vigilanza",
+      "publisherClassification": "OFFICIAL",
+      "channel": "RSS",
+      "deliveryMode": "POLL",
+      "coverage": {
+        "scope": "NATION",
+        "nationId": "it",
+        "regionId": null,
+        "cityId": null
+      }
+    }
+  ]
+}

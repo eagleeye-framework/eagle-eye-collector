@@ -643,6 +643,34 @@
         "regionId": "lubuskie",
         "cityId": "zielona-gora"
       }
+    },
+    {
+      "sourceId": "uokik-news",
+      "displayName": "UOKiK – aktualności i wydarzenia",
+      "endpoint": "https://uokik.gov.pl/feed",
+      "publisherClassification": "OFFICIAL",
+      "channel": "RSS",
+      "deliveryMode": "POLL",
+      "coverage": {
+        "scope": "NATION",
+        "nationId": "pl",
+        "regionId": null,
+        "cityId": null
+      }
+    },
+    {
+      "sourceId": "imgw-news",
+      "displayName": "IMGW-PIB – aktualności",
+      "endpoint": "https://imgw.pl/feed/",
+      "publisherClassification": "OFFICIAL",
+      "channel": "RSS",
+      "deliveryMode": "POLL",
+      "coverage": {
+        "scope": "NATION",
+        "nationId": "pl",
+        "regionId": null,
+        "cityId": null
+      }
     }
   ]
 }

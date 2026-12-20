@@ -49,6 +49,26 @@ class RssCollectionTest {
     }
 
     @Test
+    void italianOfficialRegistryIsNationalUniqueAndScopedToItaly() throws Exception {
+        var collector = new CollectorProperties("it", "eagle-eye.raw-reports.it", List.of());
+        var sources = new SourceRegistry(collector, JsonMapper.builder().build(), new DefaultResourceLoader(),
+                "classpath:config/sources/it.json").sources();
+        assertEquals(5, sources.size());
+        assertEquals(sources.size(), sources.stream().map(source -> source.sourceId()).distinct().count());
+        assertEquals(sources.size(), sources.stream().map(source -> source.endpoint()).distinct().count());
+        for (var source : sources) {
+            assertEquals(SourceChannel.RSS, source.channel());
+            assertEquals(DeliveryMode.POLL, source.deliveryMode());
+            assertEquals(com.osint.source.PublisherClassification.OFFICIAL, source.publisherClassification());
+            assertEquals("https", source.endpoint().getScheme());
+            assertEquals("it", source.coverage().nationId());
+            assertEquals(GeographicScope.NATION, source.coverage().scope());
+            assertNull(source.coverage().regionId());
+            assertNull(source.coverage().cityId());
+        }
+    }
+
+    @Test
     void packagedRegistryFeedsPublishAfterAcknowledgement() throws Exception {
         var collector = new CollectorProperties("pl", "eagle-eye.raw-reports.pl", List.of());
         var registry = new SourceRegistry(collector, JsonMapper.builder().build(), new DefaultResourceLoader(), "classpath:config/sources/pl.json");
