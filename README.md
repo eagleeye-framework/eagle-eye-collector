@@ -254,4 +254,6 @@ Deployment and startup smoke checks use pinned composite actions from the privat
 run in that repository. Organization Actions access must permit this repository to
 use the shared actions. The pinned commit is reviewed in the shared actions PR.
 
-RSS polling is opt-in. Set `eagle-eye.collector.source-file=classpath:config/sources/pl.json` (for example via `SPRING_APPLICATION_JSON`) and enable collection to poll Radio Piekary and Policja Śląska. The registry is packaged in the application; the default registry remains empty. RSS-only collection needs no AllNewsAPI key or search target. RSS items are published in `rssItem`, while AllNewsAPI observations retain `article`.
+RSS polling is opt-in. Set `eagle-eye.collector.source-file=classpath:config/sources/pl.json` (for example via `SPRING_APPLICATION_JSON`) and enable collection to use the [Polish source registry](config/sources/pl.json). The registry includes independent outlets such as OKO.press and Notes from Poland, local newsrooms, regional broadcasters, Wyborcza city editions and official bulletins. City and regional sources span all 16 Polish voivodeships.
+
+Each source's coverage describes the publisher's intended area. Scheduled RSS observations retain the national collection context. Each run publishes the items currently offered by each feed, including items also seen in earlier runs. The packaged registry is opt-in, and RSS-only collection needs no AllNewsAPI key or search target. RSS items are published in `rssItem`, while AllNewsAPI observations retain `article`.

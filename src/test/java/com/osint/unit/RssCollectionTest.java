@@ -4,10 +4,13 @@ import com.osint.CollectorProperties;
 import com.osint.ingestion.rss.RssFeedListener;
 import com.osint.mapper.rss.RssReportMapper;
 import com.osint.model.feed.RequestedArea;
+import com.osint.source.DeliveryMode;
 import com.osint.source.GeographicScope;
+import com.osint.source.SourceChannel;
 import com.osint.source.SourceRegistry;
 import java.time.Duration;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
 import org.junit.jupiter.api.Test;
 import org.mapstruct.factory.Mappers;
@@ -22,10 +25,35 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class RssCollectionTest {
     @Test
+    void polishRegistryHasUniqueRssSourcesAndParentScopedCoverage() throws Exception {
+        var collector = new CollectorProperties("pl", "eagle-eye.raw-reports.pl", List.of());
+        var sources = new SourceRegistry(collector, JsonMapper.builder().build(), new DefaultResourceLoader(),
+                "classpath:config/sources/pl.json").sources();
+        assertEquals(sources.size(), sources.stream().map(source -> source.sourceId()).distinct().count());
+        assertEquals(sources.size(), sources.stream().map(source -> source.endpoint()).distinct().count());
+        var regions = new HashSet<String>();
+        for (var source : sources) {
+            assertEquals(SourceChannel.RSS, source.channel(), source.sourceId());
+            assertEquals(DeliveryMode.POLL, source.deliveryMode(), source.sourceId());
+            assertEquals("https", source.endpoint().getScheme(), source.sourceId());
+            var coverage = source.coverage();
+            assertNotEquals(GeographicScope.GLOBAL, coverage.scope(), source.sourceId());
+            assertEquals("pl", coverage.nationId(), source.sourceId());
+            assertEquals(coverage.scope() == GeographicScope.NATION, coverage.regionId() == null, source.sourceId());
+            assertEquals(coverage.scope() == GeographicScope.CITY, coverage.cityId() != null, source.sourceId());
+            if (coverage.regionId() != null) {
+                regions.add(coverage.regionId());
+            }
+        }
+        assertEquals(16, regions.size());
+    }
+
+    @Test
     void packagedRegistryFeedsPublishAfterAcknowledgement() throws Exception {
         var collector = new CollectorProperties("pl", "eagle-eye.raw-reports.pl", List.of());
         var registry = new SourceRegistry(collector, JsonMapper.builder().build(), new DefaultResourceLoader(), "classpath:config/sources/pl.json");
-        assertEquals(List.of("radio-piekary", "slaska-policja"), registry.sources().stream().map(s -> s.sourceId()).toList());
+        var radioPiekary = registry.sources().stream().filter(source -> "radio-piekary".equals(source.sourceId()))
+                .findFirst().orElseThrow();
         var sent = new ArrayList<com.osint.model.feed.RawReport>();
         var gate = reactor.core.publisher.Sinks.<Void>empty();
         var client = WebClient.builder().exchangeFunction(request -> Mono.just(ClientResponse.create(HttpStatus.OK)
@@ -33,7 +61,7 @@ class RssCollectionTest {
                 .body("<rss><channel><item><title>News</title><pubDate>original</pubDate></item></channel></rss>").build()));
         var listener = new RssFeedListener(client, report -> { sent.add(report); return gate.asMono(); }, collector,
                 Mappers.getMapper(RssReportMapper.class), XmlMapper.builder().build());
-        var result = listener.collectRss(List.of(registry.sources().getFirst()), new RequestedArea(GeographicScope.NATION, "pl", null, null)).toFuture();
+        var result = listener.collectRss(List.of(radioPiekary), new RequestedArea(GeographicScope.NATION, "pl", null, null)).toFuture();
         assertFalse(result.isDone());
         gate.tryEmitEmpty();
         var report = result.get(5, java.util.concurrent.TimeUnit.SECONDS).getFirst();
