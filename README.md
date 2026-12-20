@@ -257,3 +257,17 @@ use the shared actions. The pinned commit is reviewed in the shared actions PR.
 RSS polling is opt-in. Set `eagle-eye.collector.source-file=classpath:config/sources/pl.json` (for example via `SPRING_APPLICATION_JSON`) and enable collection to use the [Polish source registry](config/sources/pl.json). The registry includes independent outlets such as OKO.press and Notes from Poland, local newsrooms, regional broadcasters, Wyborcza city editions and official bulletins. City and regional sources span all 16 Polish voivodeships.
 
 Each source's coverage describes the publisher's intended area. Scheduled RSS observations retain the national collection context. Each run publishes the items currently offered by each feed, including items also seen in earlier runs. The packaged registry is opt-in, and RSS-only collection needs no AllNewsAPI key or search target. RSS items are published in `rssItem`, while AllNewsAPI observations retain `article`.
+
+## Automatic releases
+
+Every update to `main` runs CI verification and publishes the verified artifact
+through the pinned `eagle-eye-actions/release` action. The next stable patch tag is
+selected from the commit's history, starting at `v0.1.0`. Explicit stable
+`vMAJOR.MINOR.PATCH` tag pushes select that version instead. Release runs share a
+repository-wide concurrency group; reruns preserve existing releases.
+
+Write reviewed notes in `docs/releases/<tag>.md` before merging. Otherwise GitHub
+generates notes from merged PRs using `.github/release.yml`. The shared action owns
+versioning, download, packaging and publication; this repository owns verification,
+triggers and project-specific notes. Releases identify the verified commit; build
+filenames and application version fields remain those produced by that commit.
