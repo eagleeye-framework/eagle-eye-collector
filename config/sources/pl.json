@@ -671,6 +671,230 @@
         "regionId": null,
         "cityId": null
       }
+    },
+    {
+      "sourceId": "tuba-chorzowa",
+      "displayName": "Tuba Chorzowa",
+      "endpoint": "https://www.tubachorzowa.pl/rss/articles/pl",
+      "publisherClassification": "UNOFFICIAL",
+      "channel": "RSS",
+      "deliveryMode": "POLL",
+      "coverage": {
+        "scope": "CITY",
+        "nationId": "pl",
+        "regionId": "slaskie",
+        "cityId": "chorzow"
+      }
+    },
+    {
+      "sourceId": "chorzowski",
+      "displayName": "Chorzowski.pl",
+      "endpoint": "https://www.chorzowski.pl/najnowsze.xml",
+      "publisherClassification": "UNOFFICIAL",
+      "channel": "RSS",
+      "deliveryMode": "POLL",
+      "coverage": {
+        "scope": "CITY",
+        "nationId": "pl",
+        "regionId": "slaskie",
+        "cityId": "chorzow"
+      }
+    },
+    {
+      "sourceId": "bytomski",
+      "displayName": "Bytomski.pl",
+      "endpoint": "https://www.bytomski.pl/najnowsze.xml",
+      "publisherClassification": "UNOFFICIAL",
+      "channel": "RSS",
+      "deliveryMode": "POLL",
+      "coverage": {
+        "scope": "CITY",
+        "nationId": "pl",
+        "regionId": "slaskie",
+        "cityId": "bytom"
+      }
+    },
+    {
+      "sourceId": "24kato",
+      "displayName": "24kato.pl",
+      "endpoint": "https://www.24kato.pl/najnowsze.xml",
+      "publisherClassification": "UNOFFICIAL",
+      "channel": "RSS",
+      "deliveryMode": "POLL",
+      "coverage": {
+        "scope": "CITY",
+        "nationId": "pl",
+        "regionId": "slaskie",
+        "cityId": "katowice"
+      }
+    },
+    {
+      "sourceId": "tarnowskie-gory-info",
+      "displayName": "TarnowskieGory.info",
+      "endpoint": "https://www.tarnowskiegory.info/najnowsze.xml",
+      "publisherClassification": "UNOFFICIAL",
+      "channel": "RSS",
+      "deliveryMode": "POLL",
+      "coverage": {
+        "scope": "CITY",
+        "nationId": "pl",
+        "regionId": "slaskie",
+        "cityId": "tarnowskie-gory"
+      }
+    },
+    {
+      "sourceId": "rybnik-com-pl",
+      "displayName": "Rybnik.com.pl",
+      "endpoint": "https://www.rybnik.com.pl/feed,feed0.html",
+      "publisherClassification": "UNOFFICIAL",
+      "channel": "RSS",
+      "deliveryMode": "POLL",
+      "coverage": {
+        "scope": "CITY",
+        "nationId": "pl",
+        "regionId": "slaskie",
+        "cityId": "rybnik"
+      }
+    },
+    {
+      "sourceId": "nowiny-pl",
+      "displayName": "Nowiny.pl",
+      "endpoint": "https://www.nowiny.pl/feed/",
+      "publisherClassification": "UNOFFICIAL",
+      "channel": "RSS",
+      "deliveryMode": "POLL",
+      "coverage": {
+        "scope": "REGION",
+        "nationId": "pl",
+        "regionId": "slaskie",
+        "cityId": null
+      }
+    },
+    {
+      "sourceId": "glivice",
+      "displayName": "Gliwice – Glivice.pl",
+      "endpoint": "https://www.glivice.pl/najnowsze.xml",
+      "publisherClassification": "UNOFFICIAL",
+      "channel": "RSS",
+      "deliveryMode": "POLL",
+      "coverage": {
+        "scope": "CITY",
+        "nationId": "pl",
+        "regionId": "slaskie",
+        "cityId": "gliwice"
+      }
+    },
+    {
+      "sourceId": "nowiny-tyskie",
+      "displayName": "Nowiny Tyskie",
+      "endpoint": "https://www.nowinytyskie.pl/najnowsze.xml",
+      "publisherClassification": "UNOFFICIAL",
+      "channel": "RSS",
+      "deliveryMode": "POLL",
+      "coverage": {
+        "scope": "CITY",
+        "nationId": "pl",
+        "regionId": "slaskie",
+        "cityId": "tychy"
+      }
+    },
+    {
+      "sourceId": "zabrze-news",
+      "displayName": "Zabrze News",
+      "endpoint": "https://www.zabrzenews.pl/najnowsze.xml",
+      "publisherClassification": "UNOFFICIAL",
+      "channel": "RSS",
+      "deliveryMode": "POLL",
+      "coverage": {
+        "scope": "CITY",
+        "nationId": "pl",
+        "regionId": "slaskie",
+        "cityId": "zabrze"
+      }
+    },
+    {
+      "sourceId": "rudzianin",
+      "displayName": "Rudzianin",
+      "endpoint": "https://www.rudzianin.pl/najnowsze.xml",
+      "publisherClassification": "UNOFFICIAL",
+      "channel": "RSS",
+      "deliveryMode": "POLL",
+      "coverage": {
+        "scope": "CITY",
+        "nationId": "pl",
+        "regionId": "slaskie",
+        "cityId": "ruda-slaska"
+      }
+    },
+    {
+      "sourceId": "radio-krakow",
+      "displayName": "Radio Kraków",
+      "endpoint": "https://radiokrakow.pl/rss.xml",
+      "publisherClassification": "UNOFFICIAL",
+      "channel": "RSS",
+      "deliveryMode": "POLL",
+      "coverage": {
+        "scope": "REGION",
+        "nationId": "pl",
+        "regionId": "malopolskie",
+        "cityId": null
+      }
+    },
+    {
+      "sourceId": "radio-kielce",
+      "displayName": "Radio Kielce",
+      "endpoint": "https://radiokielce.pl/feed/",
+      "publisherClassification": "UNOFFICIAL",
+      "channel": "RSS",
+      "deliveryMode": "POLL",
+      "coverage": {
+        "scope": "REGION",
+        "nationId": "pl",
+        "regionId": "swietokrzyskie",
+        "cityId": null
+      }
+    },
+    {
+      "sourceId": "radio-bialystok",
+      "displayName": "Polskie Radio Białystok",
+      "endpoint": "https://www.radio.bialystok.pl/rss/",
+      "publisherClassification": "UNOFFICIAL",
+      "channel": "RSS",
+      "deliveryMode": "POLL",
+      "coverage": {
+        "scope": "REGION",
+        "nationId": "pl",
+        "regionId": "podlaskie",
+        "cityId": null
+      }
+    },
+    {
+      "sourceId": "polsat-news",
+      "displayName": "Polsat News",
+      "endpoint": "https://www.polsatnews.pl/rss/wszystkie.xml",
+      "publisherClassification": "UNOFFICIAL",
+      "channel": "RSS",
+      "deliveryMode": "POLL",
+      "coverage": {
+        "scope": "NATION",
+        "nationId": "pl",
+        "regionId": null,
+        "cityId": null
+      }
+    },
+    {
+      "sourceId": "rmf24",
+      "displayName": "RMF24 – fakty",
+      "endpoint": "https://www.rmf24.pl/fakty/feed",
+      "publisherClassification": "UNOFFICIAL",
+      "channel": "RSS",
+      "deliveryMode": "POLL",
+      "coverage": {
+        "scope": "NATION",
+        "nationId": "pl",
+        "regionId": null,
+        "cityId": null
+      }
     }
   ]
 }

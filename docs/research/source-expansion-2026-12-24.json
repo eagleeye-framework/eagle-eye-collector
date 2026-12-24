@@ -1,0 +1,1203 @@
+[
+  {
+    "sourceId": "tuba-chorzowa",
+    "country": "pl",
+    "region": "slaskie",
+    "city": "chorzow",
+    "displayName": "Tuba Chorzowa",
+    "endpoint": "https://www.tubachorzowa.pl/rss/articles/pl",
+    "publisherGroup": "Tuba Chorzowa",
+    "checkedOn": "2026-12-24",
+    "finalUrl": "https://www.tubachorzowa.pl/rss/articles/pl",
+    "feedBytes": 97403,
+    "itemCount": 20,
+    "datedItemCount": 20,
+    "articleChecks": [
+      {
+        "url": "https://www.tubachorzowa.pl/artykul/20924,swietowanie-po-naszemu-czyli-wszystkie-wigilijne-zwyczaje-i-tradycje-z-calej-polski",
+        "finalUrl": "https://www.tubachorzowa.pl/artykul/20924,swietowanie-po-naszemu-czyli-wszystkie-wigilijne-zwyczaje-i-tradycje-z-calej-polski",
+        "httpStatus": 200,
+        "paragraphCharacters": 4862,
+        "explicitPaywall": false,
+        "boundedResponse": true
+      },
+      {
+        "url": "https://www.tubachorzowa.pl/artykul/20923,dwie-trybuny-zamiast-jednej-stadion-dla-ruchu-poczatkowo-na-10-tys-kibicow",
+        "finalUrl": "https://www.tubachorzowa.pl/artykul/20923,dwie-trybuny-zamiast-jednej-stadion-dla-ruchu-poczatkowo-na-10-tys-kibicow",
+        "httpStatus": 200,
+        "paragraphCharacters": 1303,
+        "explicitPaywall": false,
+        "boundedResponse": true
+      }
+    ],
+    "eligible": true
+  },
+  {
+    "sourceId": "chorzowski",
+    "country": "pl",
+    "region": "slaskie",
+    "city": "chorzow",
+    "displayName": "Chorzowski.pl",
+    "endpoint": "https://www.chorzowski.pl/najnowsze.xml",
+    "publisherGroup": "Media Operator",
+    "checkedOn": "2026-12-24",
+    "finalUrl": "https://www.chorzowski.pl/najnowsze.xml",
+    "feedBytes": 8244,
+    "itemCount": 10,
+    "datedItemCount": 10,
+    "articleChecks": [
+      {
+        "url": "https://www.chorzowski.pl/odpoczynek-od-codziennosci-na-styku-trzech-granic-ferie-w-hotelu-sudetia",
+        "finalUrl": "https://www.slazag.pl/odpoczynek-od-codziennosci-na-styku-trzech-granic-ferie-w-hotelu-sudetia?external=1&site=9",
+        "httpStatus": 200,
+        "paragraphCharacters": 4089,
+        "explicitPaywall": false,
+        "boundedResponse": true
+      },
+      {
+        "url": "https://www.chorzowski.pl/amortyzacja-pasa-biegowego-jak-chronic-stawy-w-domu",
+        "finalUrl": "https://www.chorzowski.pl/amortyzacja-pasa-biegowego-jak-chronic-stawy-w-domu",
+        "httpStatus": 200,
+        "paragraphCharacters": 3350,
+        "explicitPaywall": false,
+        "boundedResponse": true
+      }
+    ],
+    "eligible": true
+  },
+  {
+    "sourceId": "bytomski",
+    "country": "pl",
+    "region": "slaskie",
+    "city": "bytom",
+    "displayName": "Bytomski.pl",
+    "endpoint": "https://www.bytomski.pl/najnowsze.xml",
+    "publisherGroup": "Media Operator",
+    "checkedOn": "2026-12-24",
+    "finalUrl": "https://www.bytomski.pl/najnowsze.xml",
+    "feedBytes": 11559,
+    "itemCount": 14,
+    "datedItemCount": 14,
+    "articleChecks": [
+      {
+        "url": "https://www.bytomski.pl/setka-potrzebujacych-wzielo-udzial-w-wigilii-w-bytomskiej-noclegowni",
+        "finalUrl": "https://www.bytomski.pl/setka-potrzebujacych-wzielo-udzial-w-wigilii-w-bytomskiej-noclegowni",
+        "httpStatus": 200,
+        "paragraphCharacters": 2346,
+        "explicitPaywall": false,
+        "boundedResponse": true
+      },
+      {
+        "url": "https://www.bytomski.pl/wsrod-nocnej-ciszy-w-bytomiu-koncert-koled-w-kosciele-sw-jacka-juz-w-sobote-26-grudnia-o-1700-ze-stowarzyszeniem-wrazidlok",
+        "finalUrl": "https://www.slazag.pl/wsrod-nocnej-ciszy-w-bytomiu-koncert-koled-w-kosciele-sw-jacka-juz-w-sobote-26-grudnia-o-1700-ze-stowarzyszeniem-wrazidlok?external=1&site=1",
+        "httpStatus": 200,
+        "paragraphCharacters": 2490,
+        "explicitPaywall": false,
+        "boundedResponse": true
+      }
+    ],
+    "eligible": true
+  },
+  {
+    "sourceId": "slazag",
+    "country": "pl",
+    "region": "slaskie",
+    "city": null,
+    "displayName": "Ślązag",
+    "endpoint": "https://www.slazag.pl/najnowsze.xml",
+    "publisherGroup": "Media Operator",
+    "checkedOn": "2026-12-24",
+    "finalUrl": "https://www.slazag.pl/najnowsze.xml",
+    "feedBytes": 63007,
+    "itemCount": 87,
+    "datedItemCount": 87,
+    "articleChecks": [
+      {
+        "url": "",
+        "error": "unknown url type: ''"
+      },
+      {
+        "url": "https://www.slazag.pl/rok-2026-w-tychach-ponad-100-tys-uczestnikow-swieta-miasta-nowe-inwestycje-i-10-miejsce-w-rankingu",
+        "finalUrl": "https://www.nowinytyskie.pl/rok-2026-w-tychach-ponad-100-tys-uczestnikow-swieta-miasta-nowe-inwestycje-i-10-miejsce-w-rankingu?external=1&site=13",
+        "httpStatus": 200,
+        "paragraphCharacters": 2344,
+        "explicitPaywall": false,
+        "boundedResponse": true
+      }
+    ],
+    "eligible": false
+  },
+  {
+    "sourceId": "24kato",
+    "country": "pl",
+    "region": "slaskie",
+    "city": "katowice",
+    "displayName": "24kato.pl",
+    "endpoint": "https://www.24kato.pl/najnowsze.xml",
+    "publisherGroup": "Media Operator",
+    "checkedOn": "2026-12-24",
+    "finalUrl": "https://www.24kato.pl/najnowsze.xml",
+    "feedBytes": 12730,
+    "itemCount": 15,
+    "datedItemCount": 15,
+    "articleChecks": [
+      {
+        "url": "https://www.24kato.pl/odpoczynek-od-codziennosci-na-styku-trzech-granic-ferie-w-hotelu-sudetia",
+        "finalUrl": "https://www.slazag.pl/odpoczynek-od-codziennosci-na-styku-trzech-granic-ferie-w-hotelu-sudetia?external=1&site=6",
+        "httpStatus": 200,
+        "paragraphCharacters": 4089,
+        "explicitPaywall": false,
+        "boundedResponse": true
+      },
+      {
+        "url": "https://www.24kato.pl/ponad-6-mln-zl-na-remonty-w-spodku-zmiany-na-lodowisku-oraz-na-zapleczu-dla-artystow-i-sportowcow",
+        "finalUrl": "https://www.24kato.pl/ponad-6-mln-zl-na-remonty-w-spodku-zmiany-na-lodowisku-oraz-na-zapleczu-dla-artystow-i-sportowcow",
+        "httpStatus": 200,
+        "paragraphCharacters": 2526,
+        "explicitPaywall": false,
+        "boundedResponse": true
+      }
+    ],
+    "eligible": true
+  },
+  {
+    "sourceId": "tarnowskie-gory-info",
+    "country": "pl",
+    "region": "slaskie",
+    "city": "tarnowskie-gory",
+    "displayName": "TarnowskieGory.info",
+    "endpoint": "https://www.tarnowskiegory.info/najnowsze.xml",
+    "publisherGroup": "Media Operator",
+    "checkedOn": "2026-12-24",
+    "finalUrl": "https://www.tarnowskiegory.info/najnowsze.xml",
+    "feedBytes": 3790,
+    "itemCount": 4,
+    "datedItemCount": 4,
+    "articleChecks": [
+      {
+        "url": "https://www.tarnowskiegory.info/odpoczynek-od-codziennosci-na-styku-trzech-granic-ferie-w-hotelu-sudetia",
+        "finalUrl": "https://www.slazag.pl/odpoczynek-od-codziennosci-na-styku-trzech-granic-ferie-w-hotelu-sudetia?external=1&site=10",
+        "httpStatus": 200,
+        "paragraphCharacters": 4089,
+        "explicitPaywall": false,
+        "boundedResponse": true
+      },
+      {
+        "url": "https://www.tarnowskiegory.info/300-tys-uzytkownikow-i-3-6-mln-kilometrow-metrorower-konczy-2026-r-ale-nie-znika-na-zime",
+        "finalUrl": "https://www.slazag.pl/300-tys-uzytkownikow-i-3-6-mln-kilometrow-metrorower-konczy-2026-r-ale-nie-znika-na-zime?external=1&site=10",
+        "httpStatus": 200,
+        "paragraphCharacters": 3446,
+        "explicitPaywall": false,
+        "boundedResponse": true
+      }
+    ],
+    "eligible": true
+  },
+  {
+    "sourceId": "rybnik-com-pl",
+    "country": "pl",
+    "region": "slaskie",
+    "city": "rybnik",
+    "displayName": "Rybnik.com.pl",
+    "endpoint": "https://www.rybnik.com.pl/feed,feed0.html",
+    "publisherGroup": "TuPolska",
+    "checkedOn": "2026-12-24",
+    "finalUrl": "https://www.rybnik.com.pl/feed,feed0.html",
+    "feedBytes": 663526,
+    "itemCount": 363,
+    "datedItemCount": 363,
+    "articleChecks": [
+      {
+        "url": "https://www.rybnik.com.pl/wiadomosci,zostaw-kawalek-swiat-dla-kogos-kto-czeka-na-posilek-gdzie-w-rybniku-podzielic-sie-jedzeniem,wia5-3266-67167.html",
+        "finalUrl": "https://www.rybnik.com.pl/wiadomosci,zostaw-kawalek-swiat-dla-kogos-kto-czeka-na-posilek-gdzie-w-rybniku-podzielic-sie-jedzeniem,wia5-3266-67167.html",
+        "httpStatus": 200,
+        "paragraphCharacters": 12971,
+        "explicitPaywall": false,
+        "boundedResponse": true
+      },
+      {
+        "url": "https://www.rybnik.com.pl/wiadomosci,pierogi-i-rodzina-co-jest-najwazniejsze-w-wigilijny-wieczor-dla-rybniczan-sonda,wia5-3266-67185.html",
+        "finalUrl": "https://www.rybnik.com.pl/wiadomosci,pierogi-i-rodzina-co-jest-najwazniejsze-w-wigilijny-wieczor-dla-rybniczan-sonda,wia5-3266-67185.html",
+        "httpStatus": 200,
+        "paragraphCharacters": 14022,
+        "explicitPaywall": false,
+        "boundedResponse": true
+      }
+    ],
+    "eligible": true
+  },
+  {
+    "sourceId": "nowiny-pl",
+    "country": "pl",
+    "region": "slaskie",
+    "city": null,
+    "displayName": "Nowiny.pl",
+    "endpoint": "https://www.nowiny.pl/feed/",
+    "publisherGroup": "Nowiny.pl",
+    "checkedOn": "2026-12-24",
+    "finalUrl": "https://www.nowiny.pl/feed/",
+    "feedBytes": 15483,
+    "itemCount": 17,
+    "datedItemCount": 17,
+    "articleChecks": [
+      {
+        "url": "https://www.nowiny.pl/wiadomosci/253114-gornicze-mundury-przed-oltarzem.html",
+        "finalUrl": "https://www.nowiny.pl/wiadomosci/253114-gornicze-mundury-przed-oltarzem.html",
+        "httpStatus": 200,
+        "paragraphCharacters": 5015,
+        "explicitPaywall": false,
+        "boundedResponse": true
+      },
+      {
+        "url": "https://agronowiny.pl/wiadomosci/253078-tematy-wzieli-od-rolnikow-nie-zza-biurka-kulisy-agrohackathonu-w-pietrowicach-wielkich-wideo.html",
+        "finalUrl": "https://agronowiny.pl/wiadomosci/253078-tematy-wzieli-od-rolnikow-nie-zza-biurka-kulisy-agrohackathonu-w-pietrowicach-wielkich-wideo.html",
+        "httpStatus": 200,
+        "paragraphCharacters": 1653,
+        "explicitPaywall": false,
+        "boundedResponse": true
+      }
+    ],
+    "eligible": true
+  },
+  {
+    "sourceId": "glivice",
+    "country": "pl",
+    "region": "slaskie",
+    "city": "gliwice",
+    "displayName": "Gliwice – Glivice.pl",
+    "endpoint": "https://www.glivice.pl/najnowsze.xml",
+    "publisherGroup": "Media Operator",
+    "checkedOn": "2026-12-24",
+    "finalUrl": "https://www.glivice.pl/najnowsze.xml",
+    "feedBytes": 7689,
+    "itemCount": 9,
+    "datedItemCount": 9,
+    "articleChecks": [
+      {
+        "url": "https://www.glivice.pl/odpoczynek-od-codziennosci-na-styku-trzech-granic-ferie-w-hotelu-sudetia",
+        "finalUrl": "https://www.slazag.pl/odpoczynek-od-codziennosci-na-styku-trzech-granic-ferie-w-hotelu-sudetia?external=1&site=3",
+        "httpStatus": 200,
+        "paragraphCharacters": 4089,
+        "explicitPaywall": false,
+        "boundedResponse": true
+      },
+      {
+        "url": "https://www.glivice.pl/300-tys-uzytkownikow-i-3-6-mln-kilometrow-metrorower-konczy-2026-r-ale-nie-znika-na-zime",
+        "finalUrl": "https://www.slazag.pl/300-tys-uzytkownikow-i-3-6-mln-kilometrow-metrorower-konczy-2026-r-ale-nie-znika-na-zime?external=1&site=3",
+        "httpStatus": 200,
+        "paragraphCharacters": 3446,
+        "explicitPaywall": false,
+        "boundedResponse": true
+      }
+    ],
+    "eligible": true
+  },
+  {
+    "sourceId": "nowiny-tyskie",
+    "country": "pl",
+    "region": "slaskie",
+    "city": "tychy",
+    "displayName": "Nowiny Tyskie",
+    "endpoint": "https://www.nowinytyskie.pl/najnowsze.xml",
+    "publisherGroup": "Media Operator",
+    "checkedOn": "2026-12-24",
+    "finalUrl": "https://www.nowinytyskie.pl/najnowsze.xml",
+    "feedBytes": 7005,
+    "itemCount": 8,
+    "datedItemCount": 8,
+    "articleChecks": [
+      {
+        "url": "https://www.nowinytyskie.pl/rok-2026-w-tychach-ponad-100-tys-uczestnikow-swieta-miasta-nowe-inwestycje-i-10-miejsce-w-rankingu",
+        "finalUrl": "https://www.nowinytyskie.pl/rok-2026-w-tychach-ponad-100-tys-uczestnikow-swieta-miasta-nowe-inwestycje-i-10-miejsce-w-rankingu",
+        "httpStatus": 200,
+        "paragraphCharacters": 2342,
+        "explicitPaywall": false,
+        "boundedResponse": true
+      },
+      {
+        "url": "https://www.nowinytyskie.pl/odpoczynek-od-codziennosci-na-styku-trzech-granic-ferie-w-hotelu-sudetia",
+        "finalUrl": "https://www.slazag.pl/odpoczynek-od-codziennosci-na-styku-trzech-granic-ferie-w-hotelu-sudetia?external=1&site=4",
+        "httpStatus": 200,
+        "paragraphCharacters": 4089,
+        "explicitPaywall": false,
+        "boundedResponse": true
+      }
+    ],
+    "eligible": true
+  },
+  {
+    "sourceId": "zabrze-news",
+    "country": "pl",
+    "region": "slaskie",
+    "city": "zabrze",
+    "displayName": "Zabrze News",
+    "endpoint": "https://www.zabrzenews.pl/najnowsze.xml",
+    "publisherGroup": "Media Operator",
+    "checkedOn": "2026-12-24",
+    "finalUrl": "https://www.zabrzenews.pl/najnowsze.xml",
+    "feedBytes": 6826,
+    "itemCount": 8,
+    "datedItemCount": 8,
+    "articleChecks": [
+      {
+        "url": "https://www.zabrzenews.pl/odpoczynek-od-codziennosci-na-styku-trzech-granic-ferie-w-hotelu-sudetia",
+        "finalUrl": "https://www.slazag.pl/odpoczynek-od-codziennosci-na-styku-trzech-granic-ferie-w-hotelu-sudetia?external=1&site=8",
+        "httpStatus": 200,
+        "paragraphCharacters": 4089,
+        "explicitPaywall": false,
+        "boundedResponse": true
+      },
+      {
+        "url": "https://www.zabrzenews.pl/300-tys-uzytkownikow-i-3-6-mln-kilometrow-metrorower-konczy-2026-r-ale-nie-znika-na-zime",
+        "finalUrl": "https://www.slazag.pl/300-tys-uzytkownikow-i-3-6-mln-kilometrow-metrorower-konczy-2026-r-ale-nie-znika-na-zime?external=1&site=8",
+        "httpStatus": 200,
+        "paragraphCharacters": 3446,
+        "explicitPaywall": false,
+        "boundedResponse": true
+      }
+    ],
+    "eligible": true
+  },
+  {
+    "sourceId": "rudzianin",
+    "country": "pl",
+    "region": "slaskie",
+    "city": "ruda-slaska",
+    "displayName": "Rudzianin",
+    "endpoint": "https://www.rudzianin.pl/najnowsze.xml",
+    "publisherGroup": "Media Operator",
+    "checkedOn": "2026-12-24",
+    "finalUrl": "https://www.rudzianin.pl/najnowsze.xml",
+    "feedBytes": 10305,
+    "itemCount": 14,
+    "datedItemCount": 14,
+    "articleChecks": [
+      {
+        "url": "https://www.rudzianin.pl/odpoczynek-od-codziennosci-na-styku-trzech-granic-ferie-w-hotelu-sudetia",
+        "finalUrl": "https://www.slazag.pl/odpoczynek-od-codziennosci-na-styku-trzech-granic-ferie-w-hotelu-sudetia?external=1&site=7",
+        "httpStatus": 200,
+        "paragraphCharacters": 4089,
+        "explicitPaywall": false,
+        "boundedResponse": true
+      },
+      {
+        "url": "https://www.rudzianin.pl/wigilia-dla-samotnych-i-potrzebujacych-w-rudzie-slaskiej",
+        "finalUrl": "https://www.rudzianin.pl/wigilia-dla-samotnych-i-potrzebujacych-w-rudzie-slaskiej",
+        "httpStatus": 200,
+        "paragraphCharacters": 992,
+        "explicitPaywall": false,
+        "boundedResponse": true
+      }
+    ],
+    "eligible": true
+  },
+  {
+    "sourceId": "radio-krakow",
+    "country": "pl",
+    "region": "malopolskie",
+    "city": null,
+    "displayName": "Radio Kraków",
+    "endpoint": "https://radiokrakow.pl/rss.xml",
+    "publisherGroup": "Radio Kraków",
+    "checkedOn": "2026-12-24",
+    "finalUrl": "https://radiokrakow.pl/rss.xml",
+    "feedBytes": 59907,
+    "itemCount": 40,
+    "datedItemCount": 40,
+    "articleChecks": [
+      {
+        "url": "https://radiokrakow.pl/audycje/kultura/kolo-kultury/kultura-na-weekend-magazyn-filmowy/idealne-filmy-na-swieta-ktore-przynosza-cieplo-i-przywracaja-wiare-w-ludzi/189240",
+        "finalUrl": "https://radiokrakow.pl/audycje/kultura/kolo-kultury/kultura-na-weekend-magazyn-filmowy/idealne-filmy-na-swieta-ktore-przynosza-cieplo-i-przywracaja-wiare-w-ludzi/189240",
+        "httpStatus": 200,
+        "paragraphCharacters": 8740,
+        "explicitPaywall": false,
+        "boundedResponse": true
+      },
+      {
+        "url": "https://radiokrakow.pl/wiadomosci/zakopane/karpie-pstragi-i-policyjne-pouczenia-przedswiateczne-zakupy-w-zakopanem/189351",
+        "finalUrl": "https://radiokrakow.pl/wiadomosci/zakopane/karpie-pstragi-i-policyjne-pouczenia-przedswiateczne-zakupy-w-zakopanem/189351",
+        "httpStatus": 200,
+        "paragraphCharacters": 2988,
+        "explicitPaywall": false,
+        "boundedResponse": true
+      }
+    ],
+    "eligible": true
+  },
+  {
+    "sourceId": "radio-kielce",
+    "country": "pl",
+    "region": "swietokrzyskie",
+    "city": null,
+    "displayName": "Radio Kielce",
+    "endpoint": "https://www.radiokielce.pl/feed/",
+    "publisherGroup": "Radio Kielce",
+    "checkedOn": "2026-12-24",
+    "finalUrl": "https://radiokielce.pl/feed/",
+    "feedBytes": 57031,
+    "itemCount": 10,
+    "datedItemCount": 10,
+    "articleChecks": [
+      {
+        "url": "https://radiokielce.pl/1467312/swieta-na-wlasnych-zasadach/",
+        "finalUrl": "https://radiokielce.pl/1467312/swieta-na-wlasnych-zasadach/",
+        "httpStatus": 200,
+        "paragraphCharacters": 1653,
+        "explicitPaywall": false,
+        "boundedResponse": true
+      },
+      {
+        "url": "https://radiokielce.pl/1467308/ruchoma-szopka-bozonarodzeniowa-w-sandomierskim-kosciele/",
+        "finalUrl": "https://radiokielce.pl/1467308/ruchoma-szopka-bozonarodzeniowa-w-sandomierskim-kosciele/",
+        "httpStatus": 200,
+        "paragraphCharacters": 1635,
+        "explicitPaywall": false,
+        "boundedResponse": true
+      }
+    ],
+    "eligible": true
+  },
+  {
+    "sourceId": "radio-bialystok",
+    "country": "pl",
+    "region": "podlaskie",
+    "city": null,
+    "displayName": "Polskie Radio Białystok",
+    "endpoint": "https://www.radio.bialystok.pl/rss/",
+    "publisherGroup": "Radio Białystok",
+    "checkedOn": "2026-12-24",
+    "finalUrl": "https://www.radio.bialystok.pl/rss/",
+    "feedBytes": 14054,
+    "itemCount": 15,
+    "datedItemCount": 15,
+    "articleChecks": [
+      {
+        "url": "https://www.radio.bialystok.pl/wiadomosci/index/id/268039",
+        "finalUrl": "https://www.radio.bialystok.pl/wiadomosci/index/id/268039",
+        "httpStatus": 200,
+        "paragraphCharacters": 2241,
+        "explicitPaywall": false,
+        "boundedResponse": true
+      },
+      {
+        "url": "https://www.radio.bialystok.pl/wiadomosci/index/id/268036",
+        "finalUrl": "https://www.radio.bialystok.pl/wiadomosci/index/id/268036",
+        "httpStatus": 200,
+        "paragraphCharacters": 6991,
+        "explicitPaywall": false,
+        "boundedResponse": true
+      }
+    ],
+    "eligible": true
+  },
+  {
+    "sourceId": "polsat-news",
+    "country": "pl",
+    "region": null,
+    "city": null,
+    "displayName": "Polsat News",
+    "endpoint": "https://www.polsatnews.pl/rss/wszystkie.xml",
+    "publisherGroup": "Polsat",
+    "checkedOn": "2026-12-24",
+    "finalUrl": "https://www.polsatnews.pl/rss/wszystkie.xml",
+    "feedBytes": 52496,
+    "itemCount": 50,
+    "datedItemCount": 50,
+    "articleChecks": [
+      {
+        "url": "https://www.polsatnews.pl/wiadomosc/2026-12-24/korea-polnocna-wstrzymala-dostawy-do-rosji-media-podaly-powod/",
+        "finalUrl": "https://www.polsatnews.pl/wiadomosc/2026-12-24/korea-polnocna-wstrzymala-dostawy-do-rosji-media-podaly-powod/",
+        "httpStatus": 200,
+        "paragraphCharacters": 3096,
+        "explicitPaywall": false,
+        "boundedResponse": true
+      },
+      {
+        "url": "https://www.polsatnews.pl/wiadomosc/2026-12-24/tragiczny-wypadek-w-malopolsce-jest-decyzja-sadu-ws-kierowcy/",
+        "finalUrl": "https://www.polsatnews.pl/wiadomosc/2026-12-24/tragiczny-wypadek-w-malopolsce-jest-decyzja-sadu-ws-kierowcy/",
+        "httpStatus": 200,
+        "paragraphCharacters": 3298,
+        "explicitPaywall": false,
+        "boundedResponse": true
+      }
+    ],
+    "eligible": true
+  },
+  {
+    "sourceId": "rmf24",
+    "country": "pl",
+    "region": null,
+    "city": null,
+    "displayName": "RMF24 – fakty",
+    "endpoint": "https://www.rmf24.pl/fakty/feed",
+    "publisherGroup": "RMF",
+    "checkedOn": "2026-12-24",
+    "finalUrl": "https://www.rmf24.pl/fakty/feed",
+    "feedBytes": 52750,
+    "itemCount": 50,
+    "datedItemCount": 50,
+    "articleChecks": [
+      {
+        "url": "https://www.rmf24.pl/regiony/szczecin/news-strzaly-w-swinoujsciu-ranny-mezczyzna-i-zatrzymanie,nIdn,1031648",
+        "finalUrl": "https://www.rmf24.pl/regiony/szczecin/news-strzaly-w-swinoujsciu-ranny-mezczyzna-i-zatrzymanie,nIdn,1031648",
+        "httpStatus": 200,
+        "paragraphCharacters": 1150,
+        "explicitPaywall": false,
+        "boundedResponse": true
+      },
+      {
+        "url": "https://www.rmf24.pl/fakty/swiat/news-pekniecie-na-linii-rosja-korea-polnocna-zdjecia-satelitarne-,nIdn,1031647",
+        "finalUrl": "https://www.rmf24.pl/fakty/swiat/news-pekniecie-na-linii-rosja-korea-polnocna-zdjecia-satelitarne-,nIdn,1031647",
+        "httpStatus": 200,
+        "paragraphCharacters": 2652,
+        "explicitPaywall": false,
+        "boundedResponse": true
+      }
+    ],
+    "eligible": true
+  },
+  {
+    "sourceId": "ciaocomo",
+    "country": "it",
+    "region": "lombardia",
+    "city": "como",
+    "displayName": "CiaoComo",
+    "endpoint": "https://www.ciaocomo.it/feed/",
+    "publisherGroup": "CiaoComo",
+    "checkedOn": "2026-12-24",
+    "finalUrl": "https://cdn.ciaocomo.it/feed/",
+    "feedBytes": 47757,
+    "itemCount": 10,
+    "datedItemCount": 10,
+    "articleChecks": [
+      {
+        "url": "https://www.ciaocomo.it/2026/12/24/spazio-gloria-la-programmazione-cinematografica-delle-feste-al-teatro-nuovo-di-rebbio/351017/",
+        "finalUrl": "https://www.ciaocomo.it/2026/12/24/spazio-gloria-la-programmazione-cinematografica-delle-feste-al-teatro-nuovo-di-rebbio/351017/",
+        "httpStatus": 200,
+        "paragraphCharacters": 2619,
+        "explicitPaywall": false,
+        "boundedResponse": true
+      },
+      {
+        "url": "https://www.ciaocomo.it/2026/12/24/ats-insubria-e-rotary-accordo-per-promuovere-la-salute-e-la-prevenzione-nelle-province-di-como-e-varese/351091/",
+        "finalUrl": "https://www.ciaocomo.it/2026/12/24/ats-insubria-e-rotary-accordo-per-promuovere-la-salute-e-la-prevenzione-nelle-province-di-como-e-varese/351091/",
+        "httpStatus": 200,
+        "paragraphCharacters": 2711,
+        "explicitPaywall": false,
+        "boundedResponse": true
+      }
+    ],
+    "eligible": true
+  },
+  {
+    "sourceId": "comozero",
+    "country": "it",
+    "region": "lombardia",
+    "city": "como",
+    "displayName": "ComoZero",
+    "endpoint": "https://comozero.it/feed/",
+    "publisherGroup": "ComoZero",
+    "checkedOn": "2026-12-24",
+    "finalUrl": "https://comozero.it/feed/",
+    "feedBytes": 92974,
+    "itemCount": 16,
+    "datedItemCount": 16,
+    "articleChecks": [
+      {
+        "url": "https://comozero.it/attualita/tragedia-di-cabiate-i-sindacati-chiederemo-ad-ats-insubria-un-confronto-sugli-strumenti-di-accreditamento-e-vigilanza-delle-strutture/",
+        "finalUrl": "https://comozero.it/attualita/tragedia-di-cabiate-i-sindacati-chiederemo-ad-ats-insubria-un-confronto-sugli-strumenti-di-accreditamento-e-vigilanza-delle-strutture/",
+        "httpStatus": 200,
+        "paragraphCharacters": 4244,
+        "explicitPaywall": false,
+        "boundedResponse": true
+      },
+      {
+        "url": "https://comozero.it/attualita/como-il-giustiziere-delle-strisce-blu-torna-a-colpire-ed-e-subito-natale/",
+        "finalUrl": "https://comozero.it/attualita/como-il-giustiziere-delle-strisce-blu-torna-a-colpire-ed-e-subito-natale/",
+        "httpStatus": 200,
+        "paragraphCharacters": 1884,
+        "explicitPaywall": false,
+        "boundedResponse": true
+      }
+    ],
+    "eligible": true
+  },
+  {
+    "sourceId": "erba-notizie",
+    "country": "it",
+    "region": "lombardia",
+    "city": "erba",
+    "displayName": "ErbaNotizie",
+    "endpoint": "https://www.erbanotizie.com/feed/",
+    "publisherGroup": "Resegone 3000",
+    "checkedOn": "2026-12-24",
+    "finalUrl": "https://www.erbanotizie.com/feed/",
+    "feedBytes": 12661,
+    "itemCount": 10,
+    "datedItemCount": 10,
+    "articleChecks": [
+      {
+        "url": "https://www.erbanotizie.com/lambrugo/lambrugo-nuovi-alberi-lungo-via-dante-lassociazione-il-gambero-ringrazia-il-comune-218342/",
+        "finalUrl": "https://www.erbanotizie.com/lambrugo/lambrugo-nuovi-alberi-lungo-via-dante-lassociazione-il-gambero-ringrazia-il-comune-218342/",
+        "httpStatus": 200,
+        "paragraphCharacters": 2122,
+        "explicitPaywall": false,
+        "boundedResponse": true
+      },
+      {
+        "url": "https://www.erbanotizie.com/cronaca/la-chiesa-di-san-lorenzo-aperta-per-le-visite-al-presepe-fatto-alluncinetto-218327/",
+        "finalUrl": "https://www.erbanotizie.com/cronaca/la-chiesa-di-san-lorenzo-aperta-per-le-visite-al-presepe-fatto-alluncinetto-218327/",
+        "httpStatus": 200,
+        "paragraphCharacters": 1658,
+        "explicitPaywall": false,
+        "boundedResponse": true
+      }
+    ],
+    "eligible": true
+  },
+  {
+    "sourceId": "lario-news",
+    "country": "it",
+    "region": "lombardia",
+    "city": null,
+    "displayName": "Lario News",
+    "endpoint": "https://www.larionews.com/feed/",
+    "publisherGroup": "Lario News",
+    "checkedOn": "2026-12-24",
+    "finalUrl": "https://www.larionews.com/feed",
+    "feedBytes": 24603,
+    "itemCount": 20,
+    "datedItemCount": 20,
+    "articleChecks": [
+      {
+        "url": "https://www.larionews.com/lario/colico-approvato-il-progetto-definitivo-della-passerella-ciclopedonale-sulladda",
+        "finalUrl": "https://www.larionews.com/lario/colico-approvato-il-progetto-definitivo-della-passerella-ciclopedonale-sulladda",
+        "httpStatus": 200,
+        "paragraphCharacters": 2286,
+        "explicitPaywall": false,
+        "boundedResponse": true
+      },
+      {
+        "url": "https://www.larionews.com/lario/esino-perledo-nel-2027-la-raccolta-della-carta-e-del-sacco-viola-sara-il-martedi",
+        "finalUrl": "https://www.larionews.com/lario/esino-perledo-nel-2027-la-raccolta-della-carta-e-del-sacco-viola-sara-il-martedi",
+        "httpStatus": 200,
+        "paragraphCharacters": 1220,
+        "explicitPaywall": false,
+        "boundedResponse": true
+      }
+    ],
+    "eligible": true
+  },
+  {
+    "sourceId": "varese-news",
+    "country": "it",
+    "region": "lombardia",
+    "city": "varese",
+    "displayName": "VareseNews",
+    "endpoint": "https://www.varesenews.it/feed/",
+    "publisherGroup": "Varese web",
+    "checkedOn": "2026-12-24",
+    "finalUrl": "https://www.varesenews.it/feed/",
+    "feedBytes": 158262,
+    "itemCount": 100,
+    "datedItemCount": 100,
+    "articleChecks": [
+      {
+        "url": "https://www.varesenews.it/2026/12/messe-di-natale-a-busto-arsizio-gli-orari-nelle-chiese-della-citta/2780962/",
+        "finalUrl": "https://www.varesenews.it/2026/12/messe-di-natale-a-busto-arsizio-gli-orari-nelle-chiese-della-citta/2780962/",
+        "httpStatus": 200,
+        "paragraphCharacters": 1844,
+        "explicitPaywall": false,
+        "boundedResponse": true
+      },
+      {
+        "url": "https://www.varesenews.it/2026/12/a-maddalena-di-somma-lombardo-la-fiaccolata-di-natale-di-anffas-ticino-illumina-il-cammino-dellinclusione/2780977/",
+        "finalUrl": "https://www.varesenews.it/2026/12/a-maddalena-di-somma-lombardo-la-fiaccolata-di-natale-di-anffas-ticino-illumina-il-cammino-dellinclusione/2780977/",
+        "httpStatus": 200,
+        "paragraphCharacters": 2431,
+        "explicitPaywall": false,
+        "boundedResponse": true
+      }
+    ],
+    "eligible": true
+  },
+  {
+    "sourceId": "lecco-notizie",
+    "country": "it",
+    "region": "lombardia",
+    "city": "lecco",
+    "displayName": "Lecco Notizie",
+    "endpoint": "https://lecconotizie.com/feed/",
+    "publisherGroup": "Resegone 3000",
+    "checkedOn": "2026-12-24",
+    "finalUrl": "https://lecconotizie.com/feed/",
+    "feedBytes": 16646,
+    "itemCount": 10,
+    "datedItemCount": 10,
+    "articleChecks": [
+      {
+        "url": "https://lecconotizie.com/zoom-a/valmadrera-inaugurati-quattro-alloggi-per-anziani-fragili-servizio-dal-2027/",
+        "finalUrl": "https://lecconotizie.com/zoom-a/valmadrera-inaugurati-quattro-alloggi-per-anziani-fragili-servizio-dal-2027/",
+        "httpStatus": 200,
+        "paragraphCharacters": 5213,
+        "explicitPaywall": false,
+        "boundedResponse": true
+      },
+      {
+        "url": "https://lecconotizie.com/economia/artigianato-dopo-41-anni-cambia-la-legge-quadro-confartigianato-leccopiu-spazio-alla-crescita-delle-imprese/",
+        "finalUrl": "https://lecconotizie.com/economia/artigianato-dopo-41-anni-cambia-la-legge-quadro-confartigianato-leccopiu-spazio-alla-crescita-delle-imprese/",
+        "httpStatus": 200,
+        "paragraphCharacters": 7460,
+        "explicitPaywall": false,
+        "boundedResponse": true
+      }
+    ],
+    "eligible": true
+  },
+  {
+    "sourceId": "genova24",
+    "country": "it",
+    "region": "liguria",
+    "city": "genova",
+    "displayName": "Genova24",
+    "endpoint": "https://www.genova24.it/feed/",
+    "publisherGroup": "Edinet",
+    "checkedOn": "2026-12-24",
+    "finalUrl": "https://www.genova24.it/feed/",
+    "feedBytes": 17473,
+    "itemCount": 15,
+    "datedItemCount": 15,
+    "articleChecks": [
+      {
+        "url": "https://www.genova24.it/2026/12/stalking-e-minacce-alla-ex-scarcerato-40enne-disposto-il-divieto-di-avvicinamento-484818/",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://www.genova24.it/2026/12/centro-storico-rapina-con-spray-peperoncino-un-fermo-484814/",
+        "error": "HTTP Error 403: Forbidden"
+      }
+    ],
+    "eligible": false
+  },
+  {
+    "sourceId": "ivg",
+    "country": "it",
+    "region": "liguria",
+    "city": null,
+    "displayName": "Il Vostro Giornale – Savona",
+    "endpoint": "https://www.ivg.it/feed/",
+    "publisherGroup": "Edinet",
+    "checkedOn": "2026-12-24",
+    "finalUrl": "https://www.ivg.it/feed/",
+    "feedBytes": 62129,
+    "itemCount": 15,
+    "datedItemCount": 15,
+    "articleChecks": [
+      {
+        "url": "https://www.ivg.it/2026/12/pontelungo-presa-di-posizione-dopo-la-pioggia-di-squalifiche-contro-la-virtus-sanremese-presidente-ivaldi-perche-non-si-puo-avere-un-dialogo-con-voi/",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://www.ivg.it/2026/12/peacejoy-a-pietra-ligure-feste-natalizie-con-oltre-30-eventi-e-il-capodanno-in-piazza/",
+        "error": "HTTP Error 403: Forbidden"
+      }
+    ],
+    "eligible": false
+  },
+  {
+    "sourceId": "citta-della-spezia",
+    "country": "it",
+    "region": "liguria",
+    "city": "la-spezia",
+    "displayName": "Città della Spezia",
+    "endpoint": "https://www.cittadellaspezia.com/feed/",
+    "publisherGroup": "Città della Spezia",
+    "checkedOn": "2026-12-24",
+    "finalUrl": "https://cdn.cittadellaspezia.com/feed/",
+    "feedBytes": 111130,
+    "itemCount": 30,
+    "datedItemCount": 30,
+    "articleChecks": [
+      {
+        "url": "https://www.cittadellaspezia.com/2026/12/24/concessioni-marinella-il-comune-di-sarzana-sospende-altre-due-graduatorie-687521/",
+        "finalUrl": "https://www.cittadellaspezia.com/2026/12/24/concessioni-marinella-il-comune-di-sarzana-sospende-altre-due-graduatorie-687521/",
+        "httpStatus": 200,
+        "paragraphCharacters": 4046,
+        "explicitPaywall": false,
+        "boundedResponse": true
+      },
+      {
+        "url": "https://www.cittadellaspezia.com/2026/12/24/truffa-del-falso-carabiniere-a-due-anziani-caccia-allauto-fino-a-parma-recuperati-300-grammi-doro-687518/",
+        "finalUrl": "https://www.cittadellaspezia.com/2026/12/24/truffa-del-falso-carabiniere-a-due-anziani-caccia-allauto-fino-a-parma-recuperati-300-grammi-doro-687518/",
+        "httpStatus": 200,
+        "paragraphCharacters": 1579,
+        "explicitPaywall": false,
+        "boundedResponse": true
+      }
+    ],
+    "eligible": true
+  },
+  {
+    "sourceId": "lucca-in-diretta",
+    "country": "it",
+    "region": "toscana",
+    "city": "lucca",
+    "displayName": "Lucca in Diretta",
+    "endpoint": "https://www.luccaindiretta.it/feed/",
+    "publisherGroup": "Lucca in Diretta",
+    "checkedOn": "2026-12-24",
+    "finalUrl": "https://cdn.luccaindiretta.it/feed/",
+    "feedBytes": 134595,
+    "itemCount": 30,
+    "datedItemCount": 30,
+    "articleChecks": [
+      {
+        "url": "https://www.luccaindiretta.it/versilia/2026/12/24/massarosa-inaugurato-il-nuovo-nido-dinfanzia-girotondo-a-piano-di-mommio/535730/",
+        "finalUrl": "https://www.luccaindiretta.it/versilia/2026/12/24/massarosa-inaugurato-il-nuovo-nido-dinfanzia-girotondo-a-piano-di-mommio/535730/",
+        "httpStatus": 200,
+        "paragraphCharacters": 3227,
+        "explicitPaywall": false,
+        "boundedResponse": true
+      },
+      {
+        "url": "https://www.luccaindiretta.it/cronaca/2026/12/24/la-fortuna-bacia-ponte-a-moriano-gratta-e-vince-30mila-euro/535734/",
+        "finalUrl": "https://www.luccaindiretta.it/cronaca/2026/12/24/la-fortuna-bacia-ponte-a-moriano-gratta-e-vince-30mila-euro/535734/",
+        "httpStatus": 200,
+        "paragraphCharacters": 1120,
+        "explicitPaywall": false,
+        "boundedResponse": true
+      }
+    ],
+    "eligible": true
+  },
+  {
+    "sourceId": "siena-news",
+    "country": "it",
+    "region": "toscana",
+    "city": "siena",
+    "displayName": "Siena News",
+    "endpoint": "https://sienanews.it/feed/",
+    "publisherGroup": "Siena News",
+    "checkedOn": "2026-12-24",
+    "finalUrl": "https://sienanews.it/feed/",
+    "feedBytes": 34055,
+    "itemCount": 15,
+    "datedItemCount": 15,
+    "articleChecks": [
+      {
+        "url": "https://sienanews.it/toscana/siena/natale-scotte-siena-messa-cardinale-lojudice/",
+        "finalUrl": "https://sienanews.it/toscana/siena/natale-scotte-siena-messa-cardinale-lojudice/",
+        "httpStatus": 200,
+        "paragraphCharacters": 3209,
+        "explicitPaywall": false,
+        "boundedResponse": true
+      },
+      {
+        "url": "https://sienanews.it/toscana/siena/siena-carabinieri-controlli-natale-2026/",
+        "finalUrl": "https://sienanews.it/toscana/siena/siena-carabinieri-controlli-natale-2026/",
+        "httpStatus": 200,
+        "paragraphCharacters": 3241,
+        "explicitPaywall": false,
+        "boundedResponse": true
+      }
+    ],
+    "eligible": true
+  },
+  {
+    "sourceId": "basilicata24",
+    "country": "it",
+    "region": "basilicata",
+    "city": null,
+    "displayName": "Basilicata24",
+    "endpoint": "https://www.basilicata24.it/feed/",
+    "publisherGroup": "Basilicata24",
+    "checkedOn": "2026-12-24",
+    "finalUrl": "https://cdn.basilicata24.it/feed/",
+    "feedBytes": 62111,
+    "itemCount": 10,
+    "datedItemCount": 10,
+    "articleChecks": [
+      {
+        "url": "https://www.basilicata24.it/2026/12/pisticci-truffa-telefonica-da-quasi-6mila-euro-ai-danni-di-una-tabaccheria-165771/",
+        "finalUrl": "https://www.basilicata24.it/2026/12/pisticci-truffa-telefonica-da-quasi-6mila-euro-ai-danni-di-una-tabaccheria-165771/",
+        "httpStatus": 200,
+        "paragraphCharacters": 2508,
+        "explicitPaywall": false,
+        "boundedResponse": true
+      },
+      {
+        "url": "https://www.basilicata24.it/2026/12/latronico-spiega-il-piano-sanitario-regionale-165766/",
+        "finalUrl": "https://www.basilicata24.it/2026/12/latronico-spiega-il-piano-sanitario-regionale-165766/",
+        "httpStatus": 200,
+        "paragraphCharacters": 3733,
+        "explicitPaywall": false,
+        "boundedResponse": true
+      }
+    ],
+    "eligible": true
+  },
+  {
+    "sourceId": "umbria24",
+    "country": "it",
+    "region": "umbria",
+    "city": null,
+    "displayName": "Umbria24",
+    "endpoint": "https://www.umbria24.it/feed/",
+    "publisherGroup": "Umbria24",
+    "checkedOn": "2026-12-24",
+    "finalUrl": "https://www.umbria24.it/feed/",
+    "feedBytes": 110424,
+    "itemCount": 10,
+    "datedItemCount": 10,
+    "articleChecks": [
+      {
+        "url": "https://www.umbria24.it/cultura/trevi-al-teatro-clitunno-9-spettacoli-allinsegna-dellaccessibilita-e-della-flessibilita/",
+        "finalUrl": "https://www.umbria24.it/cultura/trevi-al-teatro-clitunno-9-spettacoli-allinsegna-dellaccessibilita-e-della-flessibilita/",
+        "httpStatus": 200,
+        "paragraphCharacters": 6740,
+        "explicitPaywall": false,
+        "boundedResponse": true
+      },
+      {
+        "url": "https://www.umbria24.it/senza-categoria/le-incognite-del-caso-e-il-nuovo-romanzo-di-david-laurenzi-tra-pop-noir-e-memorie-del-99/",
+        "finalUrl": "https://www.umbria24.it/senza-categoria/le-incognite-del-caso-e-il-nuovo-romanzo-di-david-laurenzi-tra-pop-noir-e-memorie-del-99/",
+        "httpStatus": 200,
+        "paragraphCharacters": 3535,
+        "explicitPaywall": false,
+        "boundedResponse": true
+      }
+    ],
+    "eligible": true
+  },
+  {
+    "sourceId": "umbria-on",
+    "country": "it",
+    "region": "umbria",
+    "city": "terni",
+    "displayName": "Umbria ON",
+    "endpoint": "https://www.umbriaon.it/feed/",
+    "publisherGroup": "Umbria ON",
+    "checkedOn": "2026-12-24",
+    "finalUrl": "https://www.umbriaon.it/feed/",
+    "feedBytes": 48532,
+    "itemCount": 10,
+    "datedItemCount": 10,
+    "articleChecks": [
+      {
+        "url": "https://www.umbriaon.it/terni-pala-di-vittorio-altro-intervento-79-mila-euro-per-tribuna-e-climatizzazione/",
+        "finalUrl": "https://www.umbriaon.it/terni-pala-di-vittorio-altro-intervento-79-mila-euro-per-tribuna-e-climatizzazione/",
+        "httpStatus": 200,
+        "paragraphCharacters": 1299,
+        "explicitPaywall": false,
+        "boundedResponse": true
+      },
+      {
+        "url": "https://www.umbriaon.it/terni-scontro-verdecchia-bandecchi-ora-un-atto-ispettivo-formale/",
+        "finalUrl": "https://www.umbriaon.it/terni-scontro-verdecchia-bandecchi-ora-un-atto-ispettivo-formale/",
+        "httpStatus": 200,
+        "paragraphCharacters": 5060,
+        "explicitPaywall": false,
+        "boundedResponse": true
+      }
+    ],
+    "eligible": true
+  },
+  {
+    "sourceId": "il-giunco",
+    "country": "it",
+    "region": "toscana",
+    "city": "grosseto",
+    "displayName": "Il Giunco",
+    "endpoint": "https://www.ilgiunco.net/feed/",
+    "publisherGroup": "Il Giunco",
+    "checkedOn": "2026-12-24",
+    "finalUrl": "https://www.ilgiunco.net/feed/",
+    "feedBytes": 153902,
+    "itemCount": 10,
+    "datedItemCount": 10,
+    "articleChecks": [
+      {
+        "url": "https://www.ilgiunco.net/2026/12/24/natale-e-celebrazioni-gli-auguri-del-vescovo-bernardino-e-gli-orari-delle-messe/",
+        "finalUrl": "https://www.ilgiunco.net/2026/12/24/natale-e-celebrazioni-gli-auguri-del-vescovo-bernardino-e-gli-orari-delle-messe/",
+        "httpStatus": 200,
+        "paragraphCharacters": 2392,
+        "explicitPaywall": false,
+        "boundedResponse": true
+      },
+      {
+        "url": "https://www.ilgiunco.net/2026/12/24/500mila-euro-per-associazioni-e-servizi-alla-comunita-torna-il-bando-bucalossi/",
+        "finalUrl": "https://www.ilgiunco.net/2026/12/24/500mila-euro-per-associazioni-e-servizi-alla-comunita-torna-il-bando-bucalossi/",
+        "httpStatus": 200,
+        "paragraphCharacters": 3207,
+        "explicitPaywall": false,
+        "boundedResponse": true
+      }
+    ],
+    "eligible": true
+  },
+  {
+    "sourceId": "bergamo-news",
+    "country": "it",
+    "region": "lombardia",
+    "city": "bergamo",
+    "displayName": "BergamoNews",
+    "endpoint": "https://www.bergamonews.it/feed/",
+    "publisherGroup": "BergamoNews",
+    "checkedOn": "2026-12-24",
+    "finalUrl": "https://cdn.bergamonews.it/feed/",
+    "feedBytes": 47851,
+    "itemCount": 10,
+    "datedItemCount": 10,
+    "articleChecks": [
+      {
+        "url": "https://www.bergamonews.it/2026/12/24/da-taiwan-a-clusone-gli-auguri-per-babbo-natale-arrivano-con-cinque-anni-di-ritardo/946892/",
+        "finalUrl": "https://www.bergamonews.it/2026/12/24/da-taiwan-a-clusone-gli-auguri-per-babbo-natale-arrivano-con-cinque-anni-di-ritardo/946892/",
+        "httpStatus": 200,
+        "paragraphCharacters": 1744,
+        "explicitPaywall": false,
+        "boundedResponse": true
+      },
+      {
+        "url": "https://www.bergamonews.it/2026/12/24/legge-elettorale-quattro-questioni-di-legittimita-costituzionale/946881/",
+        "finalUrl": "https://www.bergamonews.it/2026/12/24/legge-elettorale-quattro-questioni-di-legittimita-costituzionale/946881/",
+        "httpStatus": 200,
+        "paragraphCharacters": 3220,
+        "explicitPaywall": false,
+        "boundedResponse": true
+      }
+    ],
+    "eligible": true
+  },
+  {
+    "sourceId": "ferrara-comune",
+    "country": "it",
+    "region": "emilia-romagna",
+    "city": "ferrara",
+    "displayName": "Comune di Ferrara – CronacaComune",
+    "endpoint": "https://www.cronacacomune.it/feed/giorno-per-giorno/",
+    "publisherGroup": "OFFICIAL",
+    "checkedOn": "2026-12-24",
+    "finalUrl": "https://www.cronacacomune.it/feed/giorno-per-giorno/",
+    "feedBytes": 7504,
+    "itemCount": 10,
+    "datedItemCount": 10,
+    "articleChecks": [
+      {
+        "url": "https://www.cronacacomune.it/notizie/61539/alla-tebaldi-letture-sotto-lalbero-aspettando-la-befana-con-i-piu-piccoli.html",
+        "finalUrl": "https://www.cronacacomune.it/notizie/61539/alla-tebaldi-letture-sotto-lalbero-aspettando-la-befana-con-i-piu-piccoli.html",
+        "httpStatus": 200,
+        "paragraphCharacters": 1779,
+        "explicitPaywall": false,
+        "boundedResponse": true
+      },
+      {
+        "url": "https://www.cronacacomune.it/notizie/61503/festivita-natalizie-2026-2027-previste-variazioni-le-attivita-delle-biblioteche-comunali.html",
+        "finalUrl": "https://www.cronacacomune.it/notizie/61503/festivita-natalizie-2026-2027-previste-variazioni-le-attivita-delle-biblioteche-comunali.html",
+        "httpStatus": 200,
+        "paragraphCharacters": 2224,
+        "explicitPaywall": false,
+        "boundedResponse": true
+      }
+    ],
+    "eligible": true
+  },
+  {
+    "sourceId": "ferrara-civil-protection",
+    "country": "it",
+    "region": "emilia-romagna",
+    "city": "ferrara",
+    "displayName": "Comune di Ferrara – allerte Protezione Civile",
+    "endpoint": "https://www.cronacacomune.it/feedlabel/allerta-protezione-civile/",
+    "publisherGroup": "OFFICIAL",
+    "checkedOn": "2026-12-24",
+    "finalUrl": "https://www.cronacacomune.it/feedlabel/allerta-protezione-civile/",
+    "feedBytes": 5541,
+    "itemCount": 10,
+    "datedItemCount": 10,
+    "articleChecks": [
+      {
+        "url": "https://www.cronacacomune.it/notizie/61175/allerta-gialla-vento-1142026.html",
+        "finalUrl": "https://www.cronacacomune.it/notizie/61175/allerta-gialla-vento-1142026.html",
+        "httpStatus": 200,
+        "paragraphCharacters": 1483,
+        "explicitPaywall": false,
+        "boundedResponse": true
+      },
+      {
+        "url": "https://www.cronacacomune.it/notizie/60427/allerta-0992026.html",
+        "finalUrl": "https://www.cronacacomune.it/notizie/60427/allerta-0992026.html",
+        "httpStatus": 200,
+        "paragraphCharacters": 1173,
+        "explicitPaywall": false,
+        "boundedResponse": true
+      }
+    ],
+    "eligible": true
+  },
+  {
+    "sourceId": "toscana-notizie",
+    "country": "it",
+    "region": "toscana",
+    "city": null,
+    "displayName": "Regione Toscana – Toscana Notizie",
+    "endpoint": "https://www.toscana-notizie.it/archivio/rss",
+    "publisherGroup": "OFFICIAL",
+    "checkedOn": "2026-12-24",
+    "finalUrl": "https://www.toscana-notizie.it/archivio?p_p_id=com_liferay_asset_publisher_web_portlet_AssetPublisherPortlet_INSTANCE_Lyd2Is2gGDzu&p_p_lifecycle=2&p_p_state=normal&p_p_mode=view&p_p_resource_id=getRSS&p_p_cacheability=cacheLevelPage",
+    "feedBytes": 7053,
+    "itemCount": 10,
+    "datedItemCount": 10,
+    "articleChecks": [
+      {
+        "url": "https://www.toscana-notizie.it/archivio/-/asset_publisher/Lyd2Is2gGDzu/content/id/247716888",
+        "finalUrl": "https://www.toscana-notizie.it/archivio/-/asset_publisher/Lyd2Is2gGDzu/content/id/247716888",
+        "httpStatus": 200,
+        "paragraphCharacters": 5303,
+        "explicitPaywall": false,
+        "boundedResponse": true
+      },
+      {
+        "url": "https://www.toscana-notizie.it/archivio/-/asset_publisher/Lyd2Is2gGDzu/content/id/247716754",
+        "finalUrl": "https://www.toscana-notizie.it/archivio/-/asset_publisher/Lyd2Is2gGDzu/content/id/247716754",
+        "httpStatus": 200,
+        "paragraphCharacters": 10535,
+        "explicitPaywall": false,
+        "boundedResponse": true
+      }
+    ],
+    "eligible": true
+  },
+  {
+    "sourceId": "rainews",
+    "country": "it",
+    "region": null,
+    "city": null,
+    "displayName": "RaiNews – ultime notizie",
+    "endpoint": "https://www.rainews.it/rss/ultimora",
+    "publisherGroup": "Rai",
+    "checkedOn": "2026-12-24",
+    "finalUrl": "https://www.rainews.it/rss/ultimora",
+    "feedBytes": 32944,
+    "itemCount": 41,
+    "datedItemCount": 41,
+    "articleChecks": [
+      {
+        "url": "https://www.rainews.it/articoli/ultimora/solidarieta-a-natale-tra-doni-e-pranzi-e64230f5-7a43-4e8c-a5f1-1acda45d2d86.html",
+        "finalUrl": "https://www.rainews.it/articoli/ultimora/solidarieta-a-natale-tra-doni-e-pranzi-e64230f5-7a43-4e8c-a5f1-1acda45d2d86.html",
+        "httpStatus": 200,
+        "paragraphCharacters": 1105,
+        "explicitPaywall": false,
+        "boundedResponse": true
+      },
+      {
+        "url": "https://www.rainews.it/articoli/ultimora/meloni-natale-e-nostra-fede-e-nostra-identita--26872c7e-8364-45a6-8caf-767d2ea51412.html",
+        "finalUrl": "https://www.rainews.it/articoli/ultimora/meloni-natale-e-nostra-fede-e-nostra-identita--26872c7e-8364-45a6-8caf-767d2ea51412.html",
+        "httpStatus": 200,
+        "paragraphCharacters": 1161,
+        "explicitPaywall": false,
+        "boundedResponse": true
+      }
+    ],
+    "eligible": true
+  }
+]
