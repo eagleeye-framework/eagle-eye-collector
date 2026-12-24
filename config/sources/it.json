@@ -433,6 +433,258 @@
         "regionId": "molise",
         "cityId": null
       }
+    },
+    {
+      "sourceId": "ciaocomo",
+      "displayName": "CiaoComo",
+      "endpoint": "https://cdn.ciaocomo.it/feed/",
+      "publisherClassification": "UNOFFICIAL",
+      "channel": "RSS",
+      "deliveryMode": "POLL",
+      "coverage": {
+        "scope": "CITY",
+        "nationId": "it",
+        "regionId": "lombardia",
+        "cityId": "como"
+      }
+    },
+    {
+      "sourceId": "comozero",
+      "displayName": "ComoZero",
+      "endpoint": "https://comozero.it/feed/",
+      "publisherClassification": "UNOFFICIAL",
+      "channel": "RSS",
+      "deliveryMode": "POLL",
+      "coverage": {
+        "scope": "CITY",
+        "nationId": "it",
+        "regionId": "lombardia",
+        "cityId": "como"
+      }
+    },
+    {
+      "sourceId": "erba-notizie",
+      "displayName": "ErbaNotizie",
+      "endpoint": "https://www.erbanotizie.com/feed/",
+      "publisherClassification": "UNOFFICIAL",
+      "channel": "RSS",
+      "deliveryMode": "POLL",
+      "coverage": {
+        "scope": "CITY",
+        "nationId": "it",
+        "regionId": "lombardia",
+        "cityId": "erba"
+      }
+    },
+    {
+      "sourceId": "lario-news",
+      "displayName": "Lario News",
+      "endpoint": "https://www.larionews.com/feed",
+      "publisherClassification": "UNOFFICIAL",
+      "channel": "RSS",
+      "deliveryMode": "POLL",
+      "coverage": {
+        "scope": "REGION",
+        "nationId": "it",
+        "regionId": "lombardia",
+        "cityId": null
+      }
+    },
+    {
+      "sourceId": "varese-news",
+      "displayName": "VareseNews",
+      "endpoint": "https://www.varesenews.it/feed/",
+      "publisherClassification": "UNOFFICIAL",
+      "channel": "RSS",
+      "deliveryMode": "POLL",
+      "coverage": {
+        "scope": "CITY",
+        "nationId": "it",
+        "regionId": "lombardia",
+        "cityId": "varese"
+      }
+    },
+    {
+      "sourceId": "lecco-notizie",
+      "displayName": "Lecco Notizie",
+      "endpoint": "https://lecconotizie.com/feed/",
+      "publisherClassification": "UNOFFICIAL",
+      "channel": "RSS",
+      "deliveryMode": "POLL",
+      "coverage": {
+        "scope": "CITY",
+        "nationId": "it",
+        "regionId": "lombardia",
+        "cityId": "lecco"
+      }
+    },
+    {
+      "sourceId": "citta-della-spezia",
+      "displayName": "Città della Spezia",
+      "endpoint": "https://cdn.cittadellaspezia.com/feed/",
+      "publisherClassification": "UNOFFICIAL",
+      "channel": "RSS",
+      "deliveryMode": "POLL",
+      "coverage": {
+        "scope": "CITY",
+        "nationId": "it",
+        "regionId": "liguria",
+        "cityId": "la-spezia"
+      }
+    },
+    {
+      "sourceId": "lucca-in-diretta",
+      "displayName": "Lucca in Diretta",
+      "endpoint": "https://cdn.luccaindiretta.it/feed/",
+      "publisherClassification": "UNOFFICIAL",
+      "channel": "RSS",
+      "deliveryMode": "POLL",
+      "coverage": {
+        "scope": "CITY",
+        "nationId": "it",
+        "regionId": "toscana",
+        "cityId": "lucca"
+      }
+    },
+    {
+      "sourceId": "siena-news",
+      "displayName": "Siena News",
+      "endpoint": "https://sienanews.it/feed/",
+      "publisherClassification": "UNOFFICIAL",
+      "channel": "RSS",
+      "deliveryMode": "POLL",
+      "coverage": {
+        "scope": "CITY",
+        "nationId": "it",
+        "regionId": "toscana",
+        "cityId": "siena"
+      }
+    },
+    {
+      "sourceId": "basilicata24",
+      "displayName": "Basilicata24",
+      "endpoint": "https://cdn.basilicata24.it/feed/",
+      "publisherClassification": "UNOFFICIAL",
+      "channel": "RSS",
+      "deliveryMode": "POLL",
+      "coverage": {
+        "scope": "REGION",
+        "nationId": "it",
+        "regionId": "basilicata",
+        "cityId": null
+      }
+    },
+    {
+      "sourceId": "umbria24",
+      "displayName": "Umbria24",
+      "endpoint": "https://www.umbria24.it/feed/",
+      "publisherClassification": "UNOFFICIAL",
+      "channel": "RSS",
+      "deliveryMode": "POLL",
+      "coverage": {
+        "scope": "REGION",
+        "nationId": "it",
+        "regionId": "umbria",
+        "cityId": null
+      }
+    },
+    {
+      "sourceId": "umbria-on",
+      "displayName": "Umbria ON",
+      "endpoint": "https://www.umbriaon.it/feed/",
+      "publisherClassification": "UNOFFICIAL",
+      "channel": "RSS",
+      "deliveryMode": "POLL",
+      "coverage": {
+        "scope": "CITY",
+        "nationId": "it",
+        "regionId": "umbria",
+        "cityId": "terni"
+      }
+    },
+    {
+      "sourceId": "il-giunco",
+      "displayName": "Il Giunco",
+      "endpoint": "https://www.ilgiunco.net/feed/",
+      "publisherClassification": "UNOFFICIAL",
+      "channel": "RSS",
+      "deliveryMode": "POLL",
+      "coverage": {
+        "scope": "CITY",
+        "nationId": "it",
+        "regionId": "toscana",
+        "cityId": "grosseto"
+      }
+    },
+    {
+      "sourceId": "bergamo-news",
+      "displayName": "BergamoNews",
+      "endpoint": "https://cdn.bergamonews.it/feed/",
+      "publisherClassification": "UNOFFICIAL",
+      "channel": "RSS",
+      "deliveryMode": "POLL",
+      "coverage": {
+        "scope": "CITY",
+        "nationId": "it",
+        "regionId": "lombardia",
+        "cityId": "bergamo"
+      }
+    },
+    {
+      "sourceId": "ferrara-comune",
+      "displayName": "Comune di Ferrara – CronacaComune",
+      "endpoint": "https://www.cronacacomune.it/feed/giorno-per-giorno/",
+      "publisherClassification": "OFFICIAL",
+      "channel": "RSS",
+      "deliveryMode": "POLL",
+      "coverage": {
+        "scope": "CITY",
+        "nationId": "it",
+        "regionId": "emilia-romagna",
+        "cityId": "ferrara"
+      }
+    },
+    {
+      "sourceId": "ferrara-civil-protection",
+      "displayName": "Comune di Ferrara – allerte Protezione Civile",
+      "endpoint": "https://www.cronacacomune.it/feedlabel/allerta-protezione-civile/",
+      "publisherClassification": "OFFICIAL",
+      "channel": "RSS",
+      "deliveryMode": "POLL",
+      "coverage": {
+        "scope": "CITY",
+        "nationId": "it",
+        "regionId": "emilia-romagna",
+        "cityId": "ferrara"
+      }
+    },
+    {
+      "sourceId": "toscana-notizie",
+      "displayName": "Regione Toscana – Toscana Notizie",
+      "endpoint": "https://www.toscana-notizie.it/archivio?p_p_id=com_liferay_asset_publisher_web_portlet_AssetPublisherPortlet_INSTANCE_Lyd2Is2gGDzu&p_p_lifecycle=2&p_p_state=normal&p_p_mode=view&p_p_resource_id=getRSS&p_p_cacheability=cacheLevelPage",
+      "publisherClassification": "OFFICIAL",
+      "channel": "RSS",
+      "deliveryMode": "POLL",
+      "coverage": {
+        "scope": "REGION",
+        "nationId": "it",
+        "regionId": "toscana",
+        "cityId": null
+      }
+    },
+    {
+      "sourceId": "rainews",
+      "displayName": "RaiNews – ultime notizie",
+      "endpoint": "https://www.rainews.it/rss/ultimora",
+      "publisherClassification": "UNOFFICIAL",
+      "channel": "RSS",
+      "deliveryMode": "POLL",
+      "coverage": {
+        "scope": "NATION",
+        "nationId": "it",
+        "regionId": null,
+        "cityId": null
+      }
     }
   ]
 }

@@ -71,9 +71,20 @@ Do not substitute a region or city center and present it as an affected-area pol
 
 Agree warning DTOs, source revision identity, update/cancellation handling, retention
 and affected-area joins with the owner. CAP status and validity govern active-warning
-presentation; the seven-day news publication window does not establish that an alert
+presentation; the news publication window does not establish that an alert
 is still active. Regional qualifications in `note` must remain visible. Missing
 metadata, a missing archive or a parsing failure must never mean "no risk".
 
 No new warning processor, classifier, revision policy, schema field or geographic
 inference has been added by this source-expansion task.
+
+## Implementation status — 24 December 2026
+
+The four DPC news/press/criticality/weather RSS sources are implemented in the
+registry. The linked ZIP/CAP transformation is not implemented: the existing
+RawReport transports RSS items, whereas one CAP document can contain multiple
+hazard groups, zone geometries and different validity intervals. Agree a warning
+contract, source revisions/cancellations and official zone-boundary joins before
+adding that processor. More RSS sources do not complete these responsibilities.
+The current expansion adds Ferrara municipal civil-protection notices and Tuscany
+regional reporting through the existing RSS adapter; neither is a CAP substitute.

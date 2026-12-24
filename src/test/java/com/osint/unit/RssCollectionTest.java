@@ -31,6 +31,8 @@ class RssCollectionTest {
                 "classpath:config/sources/pl.json").sources();
         assertEquals(sources.size(), sources.stream().map(source -> source.sourceId()).distinct().count());
         assertEquals(sources.size(), sources.stream().map(source -> source.endpoint()).distinct().count());
+        assertTrue(sources.stream().map(source -> source.sourceId()).collect(java.util.stream.Collectors.toSet())
+                .containsAll(java.util.Set.of("tuba-chorzowa", "chorzowski", "bytomski", "rybnik-com-pl")));
         var regions = new HashSet<String>();
         for (var source : sources) {
             assertEquals(SourceChannel.RSS, source.channel(), source.sourceId());
@@ -53,12 +55,13 @@ class RssCollectionTest {
         var collector = new CollectorProperties("it", "eagle-eye.raw-reports.it", List.of());
         var sources = new SourceRegistry(collector, JsonMapper.builder().build(), new DefaultResourceLoader(),
                 "classpath:config/sources/it.json").sources();
-        assertTrue(sources.size() >= 31);
+        assertTrue(sources.size() >= 49);
         var regions = new HashSet<String>();
         var institutions = java.util.Set.of("governo-news", "protezione-civile-news", "protezione-civile-press",
-                "protezione-civile-criticity", "protezione-civile-weather", "ingv-news");
+                "protezione-civile-criticity", "protezione-civile-weather", "ingv-news", "ferrara-comune",
+                "ferrara-civil-protection", "toscana-notizie");
         var restricted = java.util.Set.of("il-post", "il-fatto", "internazionale-italia", "domani-news",
-                "il-sole-italia", "il-sole-politica", "il-sole-parlamento", "il-sole-economia");
+                "il-sole-italia", "il-sole-politica", "il-sole-parlamento", "il-sole-economia", "ansa");
         assertEquals(sources.size(), sources.stream().map(source -> source.sourceId()).distinct().count());
         assertEquals(sources.size(), sources.stream().map(source -> source.endpoint()).distinct().count());
         for (var source : sources) {

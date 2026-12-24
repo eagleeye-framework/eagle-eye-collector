@@ -316,3 +316,16 @@ Eagle Eye's companion Italian location rules cover sourced city names and aliase
 they must be deployed and the Italy GeoNames file imported separately for live markers.
 Civil Protection alert-zone codes are not city IDs; structured hazard overlays remain
 separate work. Existing server configuration and disabled-by-default collection stay intact.
+
+### Local source expansion (24 December 2026)
+
+The committed registries now contain 64 Polish and 49 Italian RSS sources. New
+coverage includes Chorzów, Bytom, Rybnik, Gliwice, Tychy, Zabrze and Ruda Śląska;
+Italian additions include Como, Erba, Varese, Lecco, La Spezia, Lucca, Siena,
+Terni, Grosseto and Bergamo, plus official Ferrara/Tuscany and RaiNews feeds.
+ANSA is excluded. Shared-publisher editions are not independent corroboration.
+See [feed URLs, free-access observations and deferred candidates](docs/research/source-expansion-2026-12-24.md).
+Registry loading and country scheduling are unchanged: redeploy the collector
+using its existing `pl.env` / `it.env` and retain enabled scheduling settings.
+The DPC RSS works through the existing adapter; structured CAP/alert-zone processing
+remains [separate, documented work](docs/research/civil-protection-bulletin.md).
