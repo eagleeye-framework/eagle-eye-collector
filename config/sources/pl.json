@@ -895,6 +895,62 @@
         "regionId": null,
         "cityId": null
       }
+    },
+    {
+      "sourceId": "petro-news",
+      "displayName": "PetroNews – Płock",
+      "endpoint": "https://petronews.pl/feed/",
+      "publisherClassification": "UNOFFICIAL",
+      "channel": "RSS",
+      "deliveryMode": "POLL",
+      "coverage": {
+        "scope": "CITY",
+        "nationId": "pl",
+        "regionId": "mazowieckie",
+        "cityId": "plock"
+      }
+    },
+    {
+      "sourceId": "plock-fm",
+      "displayName": "Radio Płock FM",
+      "endpoint": "https://plock.fm/feed/",
+      "publisherClassification": "UNOFFICIAL",
+      "channel": "RSS",
+      "deliveryMode": "POLL",
+      "coverage": {
+        "scope": "CITY",
+        "nationId": "pl",
+        "regionId": "mazowieckie",
+        "cityId": "plock"
+      }
+    },
+    {
+      "sourceId": "portel-elblag",
+      "displayName": "Elbląska Gazeta Internetowa portEl",
+      "endpoint": "https://www.portel.pl/rss",
+      "publisherClassification": "UNOFFICIAL",
+      "channel": "RSS",
+      "deliveryMode": "POLL",
+      "coverage": {
+        "scope": "CITY",
+        "nationId": "pl",
+        "regionId": "warminsko-mazurskie",
+        "cityId": "elblag"
+      }
+    },
+    {
+      "sourceId": "nowy-tydzien",
+      "displayName": "Nowy Tydzień – Chełm, Krasnystaw, Włodawa",
+      "endpoint": "https://www.nowytydzien.pl/feed/",
+      "publisherClassification": "UNOFFICIAL",
+      "channel": "RSS",
+      "deliveryMode": "POLL",
+      "coverage": {
+        "scope": "REGION",
+        "nationId": "pl",
+        "regionId": "lubelskie",
+        "cityId": null
+      }
     }
   ]
 }

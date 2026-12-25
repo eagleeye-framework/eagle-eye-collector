@@ -329,3 +329,37 @@ Registry loading and country scheduling are unchanged: redeploy the collector
 using its existing `pl.env` / `it.env` and retain enabled scheduling settings.
 The DPC RSS works through the existing adapter; structured CAP/alert-zone processing
 remains [separate, documented work](docs/research/civil-protection-bulletin.md).
+
+### Eboli and Ladispoli sources (25 December 2026)
+
+Six additional free RSS sources bring the Italian registry to 55 entries.
+L’Ortica and Terzo Binario use their dedicated Ladispoli categories. Zerottonove
+uses its Eboli tag feed. Voce di Strada, SalernoToday and Il Quotidiano di Salerno
+add wider Sele/Salerno coverage under Campania. SalernoToday shares the Citynews
+publisher group with existing Today editions.
+
+Checks covered populated RSS2 within the 1 MiB collector limit, explicit-offset
+publication timestamps and two accessible article samples per feed with no explicit
+structured paywall flag. The [verification record](docs/research/eboli-ladispoli-sources-2026-12-25.json)
+contains final feed URLs and sample metadata. This records access on the check date.
+Configured final URLs avoid a dependency on HTTP redirect handling.
+
+The Eboli feed is filtered by the publisher's tag. Municipality coverage metadata
+provides collection context. Actual markers continue to depend on article evidence
+and imported city coordinates. Massimo Del Mese and InfoCilento returned malformed
+XML in this check. LadispoliNews and several Eboli URL candidates were unavailable
+or incompatible, so they were left out. Dedicated category/tag editions are used
+once per publisher to limit overlap with their general feeds.
+
+### Polish local additions (25 December 2026)
+
+Four additional free feeds bring the Polish registry to 68 sources. PetroNews and
+Radio Płock FM cover Płock, portEl covers Elbląg, and Nowy Tydzień provides regional
+coverage around Chełm, Krasnystaw and Włodawa. Validation checked populated RSS2,
+explicit publication timezones, the collector size limit and two linked article
+samples per feed. The [verification record](docs/research/polish-local-sources-2026-12-25.json)
+contains the feed URLs and sample metadata. These checks record current access.
+
+Candidates returning malformed XML, unavailable URLs or TLS certificate errors
+were deferred. No TLS verification bypass or additional feed parser was introduced.
+These four Polish feeds accompany the six Italian additions above.

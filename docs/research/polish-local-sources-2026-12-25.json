@@ -1,0 +1,94 @@
+[
+  {
+    "sourceId": "petro-news",
+    "endpoint": "https://petronews.pl/feed/",
+    "checkedOn": "2026-12-25",
+    "finalUrl": "https://petronews.pl/feed/",
+    "bytes": 14655,
+    "items": 10,
+    "samples": [
+      {
+        "title": "Akcja nad Wisłą. Służby sprawdzają zgłoszenie",
+        "url": "https://petronews.pl/akcja-nad-wisla-sluzby-sprawdzaja-zgloszenie/",
+        "pubDate": "Thu, 24 Dec 2026 18:38:02 +0000",
+        "articleStatus": 200
+      },
+      {
+        "title": "Prawnik radzi: Prawa konsumenta przy świątecznych zakupach",
+        "url": "https://petronews.pl/prawnik-radzi-prawa-konsumenta-przy-swiatecznych-zakupach/",
+        "pubDate": "Wed, 23 Dec 2026 15:12:59 +0000",
+        "articleStatus": 200
+      }
+    ],
+    "eligible": true
+  },
+  {
+    "sourceId": "plock-fm",
+    "endpoint": "https://plock.fm/feed/",
+    "checkedOn": "2026-12-25",
+    "finalUrl": "https://plock.fm/feed/",
+    "bytes": 24889,
+    "items": 10,
+    "samples": [
+      {
+        "title": "JADŁODZIELNIE I LODÓWKI SPOŁECZNE",
+        "url": "https://plock.fm/jadlodzielnie-i-lodowki-spoleczne/",
+        "pubDate": "Wed, 23 Dec 2026 12:49:32 +0000",
+        "articleStatus": 200
+      },
+      {
+        "title": "PÓŁ ROKU CISZY ALKOHOLOWEJ",
+        "url": "https://plock.fm/pol-roku-ciszy-alkoholowej/",
+        "pubDate": "Wed, 23 Dec 2026 07:39:21 +0000",
+        "articleStatus": 200
+      }
+    ],
+    "eligible": true
+  },
+  {
+    "sourceId": "portel-elblag",
+    "endpoint": "https://www.portel.pl/rss",
+    "checkedOn": "2026-12-25",
+    "finalUrl": "https://www.portel.pl/rss",
+    "bytes": 29402,
+    "items": 40,
+    "samples": [
+      {
+        "title": "„Zależy nam na jak najszerszej rekreacji, nie wszyscy muszą skakać przez przeszkody” [ Społeczeństwo ]",
+        "url": "https://www.portel.pl/spoleczenstwo/zalezy-nam-na-jak-najszerszej-rekreacji-nie-wszyscy-musza-skakac-przez-przeszkody/152402",
+        "pubDate": "Fri, 25 Dec 2026 16:01:03 +0100",
+        "articleStatus": 200
+      },
+      {
+        "title": "Między wojną a nowym początkiem [ Kultura ]",
+        "url": "https://www.portel.pl/kultura/miedzy-wojna-a-nowym-poczatkiem/152405",
+        "pubDate": "Fri, 25 Dec 2026 14:00:41 +0100",
+        "articleStatus": 200
+      }
+    ],
+    "eligible": true
+  },
+  {
+    "sourceId": "nowy-tydzien",
+    "endpoint": "https://www.nowytydzien.pl/feed/",
+    "checkedOn": "2026-12-25",
+    "finalUrl": "https://www.nowytydzien.pl/feed/",
+    "bytes": 100815,
+    "items": 10,
+    "samples": [
+      {
+        "title": "Włodawa z budżetem na 2027 rok. Będą inwestycje, ale i rosnący dług",
+        "url": "https://www.nowytydzien.pl/wlodawa-z-budzetem-na-2027-rok-beda-inwestycje-ale-i-rosnacy-dlug/",
+        "pubDate": "Fri, 25 Dec 2026 16:00:52 +0000",
+        "articleStatus": 200
+      },
+      {
+        "title": "„Włodawiacy”. Siedem dekad w służbie polskiego folkloru",
+        "url": "https://www.nowytydzien.pl/wlodawiacy-siedem-dekad-w-sluzbie-polskiego-folkloru/",
+        "pubDate": "Fri, 25 Dec 2026 16:00:28 +0000",
+        "articleStatus": 200
+      }
+    ],
+    "eligible": true
+  }
+]
