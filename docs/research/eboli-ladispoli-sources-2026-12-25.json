@@ -1,0 +1,140 @@
+[
+  {
+    "sourceId": "ortica-ladispoli",
+    "endpoint": "https://www.orticaweb.it/category/ladispoli/feed/",
+    "checkedOn": "2026-12-25",
+    "finalUrl": "https://www.orticaweb.it/category/ladispoli/feed/",
+    "bytes": 56601,
+    "items": 10,
+    "samples": [
+      {
+        "title": "Ladispoli, ancora un blitz anti-droga: pusher 38enne bloccato alla stazione dai carabinieri",
+        "url": "https://www.orticaweb.it/ladispoli-ancora-un-blitz-anti-droga-pusher-38enne-bloccato-alla-stazione-dai-carabinieri/",
+        "pubDate": "Mon, 21 Dec 2026 10:53:04 +0000",
+        "articleStatus": 200
+      },
+      {
+        "title": "Palazzo Ruspoli accoglie Alessandro Grando",
+        "url": "https://www.orticaweb.it/palazzo-ruspoli-accoglie-alessandro-grando/",
+        "pubDate": "Mon, 21 Dec 2026 09:42:20 +0000",
+        "articleStatus": 200
+      }
+    ],
+    "eligible": true
+  },
+  {
+    "sourceId": "terzo-binario-ladispoli",
+    "endpoint": "https://www.terzobinario.it/category/ladispoli/feed/",
+    "checkedOn": "2026-12-25",
+    "finalUrl": "https://www.terzobinario.it/category/ladispoli/feed/",
+    "bytes": 169977,
+    "items": 20,
+    "samples": [
+      {
+        "title": "Gli orari del comune di Ladispoli per le feste natalizie",
+        "url": "https://www.terzobinario.it/gli-orari-del-comune-di-ladispoli-per-le-feste-natalizie/",
+        "pubDate": "Wed, 23 Dec 2026 13:19:11 +0000",
+        "articleStatus": 200
+      },
+      {
+        "title": "Il CIOFS-FP Lazio ETS apre le porte alle famiglie di Ladispoli per il nuovo anno scolastico 2027/2028",
+        "url": "https://www.terzobinario.it/il-ciofs-fp-lazio-ets-apre-le-porte-alle-famiglie-di-ladispoli-per-il-nuovo-anno-scolastico-2027-2028/",
+        "pubDate": "Tue, 22 Dec 2026 14:06:27 +0000",
+        "articleStatus": 200
+      }
+    ],
+    "eligible": true
+  },
+  {
+    "sourceId": "zerottonove-eboli",
+    "endpoint": "https://www.zerottonove.it/tag/eboli/feed/",
+    "checkedOn": "2026-12-25",
+    "finalUrl": "https://www.zerottonove.it/tag/eboli/feed/",
+    "bytes": 24006,
+    "items": 10,
+    "samples": [
+      {
+        "title": "Furto al supermercato: denunciata una donna",
+        "url": "https://www.zerottonove.it/furto-al-supermercato-denunciata-una-donna/",
+        "pubDate": "Tue, 15 Nov 2022 09:31:22 +0000",
+        "articleStatus": 200
+      },
+      {
+        "title": "Eboli, in cabina elettorale con il cellulare: condannato a quaranta giorni di carcere",
+        "url": "https://www.zerottonove.it/eboli-in-cabina-elettorale-con-il-cellulare-condannato-a-quaranta-giorni-di-carcere/",
+        "pubDate": "Tue, 25 Oct 2022 11:07:33 +0000",
+        "articleStatus": 200
+      }
+    ],
+    "eligible": true
+  },
+  {
+    "sourceId": "voce-di-strada",
+    "endpoint": "https://www.vocedistrada.it/feed/",
+    "checkedOn": "2026-12-25",
+    "finalUrl": "https://vocedistrada.it/feed/",
+    "bytes": 43529,
+    "items": 12,
+    "samples": [
+      {
+        "title": "Albanella, ufficializzato nuovo direttivo Pro loco: De Simone nuovo presidente",
+        "url": "https://vocedistrada.it/localita/albanella-2/albanella-ufficializzato-nuovo-direttivo-pro-loco-de-simone-nuovo-presidente/",
+        "pubDate": "Thu, 24 Dec 2026 11:59:12 +0000",
+        "articleStatus": 200
+      },
+      {
+        "title": "Albanella, Eva Costantino debutta con il libro per bambini “Poldino e la Compagnia della Stella»",
+        "url": "https://vocedistrada.it/localita/albanella-2/albanella-eva-costantino-debutta-con-il-libro-per-bambini-poldino-e-la-compagnia-della-stella/",
+        "pubDate": "Thu, 24 Dec 2026 11:35:27 +0000",
+        "articleStatus": 200
+      }
+    ],
+    "eligible": true
+  },
+  {
+    "sourceId": "salerno-today",
+    "endpoint": "https://www.salernotoday.it/rss",
+    "checkedOn": "2026-12-25",
+    "finalUrl": "https://www.salernotoday.it/rss",
+    "bytes": 34263,
+    "items": 25,
+    "samples": [
+      {
+        "title": "Lutto a Salerno, addio all’ex presidente della Camera di Commercio Guido Arzano",
+        "url": "https://www.salernotoday.it/cronaca/lutto-a-salerno-addio-all-ex-presidente-della-camera-di-commercio-guido-arzano.html",
+        "pubDate": "Fri, 25 Dec 2026 21:18:33 +0100",
+        "articleStatus": 200
+      },
+      {
+        "title": "Accoltellato al torace durante una lite a Sala Consilina: è in rianimazione",
+        "url": "https://www.salernotoday.it/cronaca/accoltellato-sala-consilina-25-dicembre-2026.html",
+        "pubDate": "Fri, 25 Dec 2026 19:46:14 +0100",
+        "articleStatus": 200
+      }
+    ],
+    "eligible": true
+  },
+  {
+    "sourceId": "quotidiano-salerno",
+    "endpoint": "https://www.ilquotidianodisalerno.it/feed/",
+    "checkedOn": "2026-12-25",
+    "finalUrl": "https://www.ilquotidianodisalerno.it/feed/",
+    "bytes": 27096,
+    "items": 20,
+    "samples": [
+      {
+        "title": "Natale, la festa di chi ritorna",
+        "url": "https://www.ilquotidianodisalerno.it/2026/12/25/natale-la-festa-di-chi-ritorna/",
+        "pubDate": "Fri, 25 Dec 2026 16:18:56 +0000",
+        "articleStatus": 200
+      },
+      {
+        "title": "Oltre la partita, il cuore: l’Asd Sassano 2026 dona un rilevatore di vene ai piccoli pazienti di Polla",
+        "url": "https://www.ilquotidianodisalerno.it/2026/12/25/oltre-la-partita-il-cuore-lasd-sassano-2026-dona-un-rilevatore-di-vene-ai-piccoli-pazienti-di-polla/",
+        "pubDate": "Fri, 25 Dec 2026 15:08:41 +0000",
+        "articleStatus": 200
+      }
+    ],
+    "eligible": true
+  }
+]

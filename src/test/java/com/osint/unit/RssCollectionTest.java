@@ -32,7 +32,8 @@ class RssCollectionTest {
         assertEquals(sources.size(), sources.stream().map(source -> source.sourceId()).distinct().count());
         assertEquals(sources.size(), sources.stream().map(source -> source.endpoint()).distinct().count());
         assertTrue(sources.stream().map(source -> source.sourceId()).collect(java.util.stream.Collectors.toSet())
-                .containsAll(java.util.Set.of("tuba-chorzowa", "chorzowski", "bytomski", "rybnik-com-pl")));
+                .containsAll(java.util.Set.of("tuba-chorzowa", "chorzowski", "bytomski", "rybnik-com-pl",
+                        "petro-news", "plock-fm", "portel-elblag", "nowy-tydzien")));
         var regions = new HashSet<String>();
         for (var source : sources) {
             assertEquals(SourceChannel.RSS, source.channel(), source.sourceId());
@@ -55,7 +56,9 @@ class RssCollectionTest {
         var collector = new CollectorProperties("it", "eagle-eye.raw-reports.it", List.of());
         var sources = new SourceRegistry(collector, JsonMapper.builder().build(), new DefaultResourceLoader(),
                 "classpath:config/sources/it.json").sources();
-        assertTrue(sources.size() >= 49);
+        assertTrue(sources.size() >= 55);
+        assertTrue(sources.stream().map(source -> source.sourceId()).collect(java.util.stream.Collectors.toSet())
+                .containsAll(java.util.Set.of("ortica-ladispoli", "terzo-binario-ladispoli", "zerottonove-eboli")));
         var regions = new HashSet<String>();
         var institutions = java.util.Set.of("governo-news", "protezione-civile-news", "protezione-civile-press",
                 "protezione-civile-criticity", "protezione-civile-weather", "ingv-news", "ferrara-comune",

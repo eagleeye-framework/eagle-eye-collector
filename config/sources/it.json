@@ -685,6 +685,90 @@
         "regionId": null,
         "cityId": null
       }
+    },
+    {
+      "sourceId": "ortica-ladispoli",
+      "displayName": "L’Ortica – Ladispoli",
+      "endpoint": "https://www.orticaweb.it/category/ladispoli/feed/",
+      "publisherClassification": "UNOFFICIAL",
+      "channel": "RSS",
+      "deliveryMode": "POLL",
+      "coverage": {
+        "scope": "CITY",
+        "nationId": "it",
+        "regionId": "lazio",
+        "cityId": "ladispoli"
+      }
+    },
+    {
+      "sourceId": "terzo-binario-ladispoli",
+      "displayName": "Terzo Binario – Ladispoli",
+      "endpoint": "https://www.terzobinario.it/category/ladispoli/feed/",
+      "publisherClassification": "UNOFFICIAL",
+      "channel": "RSS",
+      "deliveryMode": "POLL",
+      "coverage": {
+        "scope": "CITY",
+        "nationId": "it",
+        "regionId": "lazio",
+        "cityId": "ladispoli"
+      }
+    },
+    {
+      "sourceId": "zerottonove-eboli",
+      "displayName": "Zerottonove – Eboli",
+      "endpoint": "https://www.zerottonove.it/tag/eboli/feed/",
+      "publisherClassification": "UNOFFICIAL",
+      "channel": "RSS",
+      "deliveryMode": "POLL",
+      "coverage": {
+        "scope": "CITY",
+        "nationId": "it",
+        "regionId": "campania",
+        "cityId": "eboli"
+      }
+    },
+    {
+      "sourceId": "voce-di-strada",
+      "displayName": "Voce di Strada – Piana del Sele",
+      "endpoint": "https://vocedistrada.it/feed/",
+      "publisherClassification": "UNOFFICIAL",
+      "channel": "RSS",
+      "deliveryMode": "POLL",
+      "coverage": {
+        "scope": "REGION",
+        "nationId": "it",
+        "regionId": "campania",
+        "cityId": null
+      }
+    },
+    {
+      "sourceId": "salerno-today",
+      "displayName": "SalernoToday",
+      "endpoint": "https://www.salernotoday.it/rss",
+      "publisherClassification": "UNOFFICIAL",
+      "channel": "RSS",
+      "deliveryMode": "POLL",
+      "coverage": {
+        "scope": "REGION",
+        "nationId": "it",
+        "regionId": "campania",
+        "cityId": null
+      }
+    },
+    {
+      "sourceId": "quotidiano-salerno",
+      "displayName": "Il Quotidiano di Salerno",
+      "endpoint": "https://www.ilquotidianodisalerno.it/feed/",
+      "publisherClassification": "UNOFFICIAL",
+      "channel": "RSS",
+      "deliveryMode": "POLL",
+      "coverage": {
+        "scope": "REGION",
+        "nationId": "it",
+        "regionId": "campania",
+        "cityId": null
+      }
     }
   ]
 }
